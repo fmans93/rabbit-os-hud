@@ -1,0 +1,7 @@
+{
+  "source": "local chili-house ledger (service/server.py, http://127.0.0.1:4174) in G:\\rabbitCHILI\\Chili-Chase",
+  "captured": "2026-12-02T01:30:00-06:00",
+  "leaderboard": {"entries": []},
+  "event": {"towns": [], "start": 1795392000, "end": 1796601600, "entries": [], "golden": [], "winner": null, "week": 1795392000},
+  "config": {"service": "chili-house-ledger", "location": "house", "foodRewards": []}
+}
