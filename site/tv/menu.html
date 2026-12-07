@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESTAURANT MENU</title>
+<style>
+:root{--bg:#0a0e14;--panel:#121826;--line:#232c3f;--txt:#e8edf4;--dim:#8a97ab;--acc:#ffb347;--red:#ff5f56;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Arial,Helvetica,sans-serif;overflow:hidden;}
+.wrap{display:flex;flex-direction:column;height:100vh;padding:3vmin 4vmin;}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--acc);padding-bottom:1.2vmin;}
+h1{font-size:4.2vmin;letter-spacing:.35em;font-weight:700;color:var(--acc);}
+.clock{font-size:3.4vmin;color:var(--dim);font-variant-numeric:tabular-nums;}
+.slide{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:2.1vmin 0;border-bottom:1px solid var(--line);}
+.menu-item .name{font-size:4.6vmin;font-weight:600;}
+.menu-item .desc{font-size:2.4vmin;color:var(--dim);margin-top:.6vmin;}
+.menu-item .price{font-size:4.6vmin;color:var(--acc);font-weight:700;white-space:nowrap;margin-left:3vmin;}
+.tag{display:inline-block;font-size:1.9vmin;padding:.4vmin 1.4vmin;border:1px solid var(--acc);border-radius:2vmin;color:var(--acc);margin-left:1.6vmin;vertical-align:middle;}
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:1.4vmin;font-size:2.1vmin;color:var(--dim);}
+.dot{animation:blink 1.6s infinite;color:var(--red);}
+@keyframes blink{50%{opacity:.15;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>RESTAURANT MENU</h1><div class="clock" id="clock">--:--</div></header>
+<div class="slide" id="slide"></div>
+<footer>
+  <div><span class="dot">&#9679;</span> DEMO DATA &mdash; menu items and specials coming soon</div>
+  <div id="updated">Last updated: --</div>
+</footer>
+</div>
+<script>
+var PAGES=[
+ [
+  {n:"TOMATILLO SALSA",s:"House favorite &middot; salsa verde",d:"Salsa Verde de Tomatillo",p:"market",tag:"HOUSE FAVORITE"},
+  {n:"SALSA RANCHERA",s:"chile de &aacute;rbol &middot; guajillo &middot; laurel",p:"market",tag:"CLASSIC"},
+  {n:"SALSA ENCHILADA",s:"chile powder &middot; beef bouillon &middot; cumin",p:"market"},
+  {n:"SALSA BURITO-O",s:"marinara-style &middot; parsley &middot; chicken bouillon",p:"market"}
+ ]
+];
+function clock(){var d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+setInterval(clock,1000);clock();
+document.getElementById('updated').textContent='Last updated: 2026-12-07';
+function page(pi){
+ var s=document.getElementById('slide');s.innerHTML='';
+ (PAGES[pi]||[]).forEach(function(m){
+  var e=document.createElement('div');e.className='menu-item';
+  e.innerHTML='<div><span class="name">'+m.n+'</span>'+(m.tag?'<span class="tag">'+m.tag+'</span>':'')+'<div class="desc">'+(m.d||m.s||'')+'</div></div><div class="price">'+(m.p==='market'?'MARKET':'$'+m.p)+'</div>';
+  s.appendChild(e);
+ });
+}
+page(0);
+</script>
+</body>
+</html>
