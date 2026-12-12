@@ -1,1 +1,103 @@
-PLACEHOLDER_ADSLOCAL
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA CAMPANA — NOW PLAYING</title>
+<style>
+:root{--gold:#caa45a;--gold-dim:rgba(202,164,90,.5);--teal:#53c7b2;--bg:#05070b;--panel:#0c121d;--ink:#eae4d6;--dim:#8f9aa6;--line:rgba(202,164,90,.25);--red:#d2504f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+.vign{position:fixed;inset:0;background:
+ radial-gradient(120% 90% at 50% 0%,rgba(180,40,60,.10),transparent 55%),
+ radial-gradient(100% 80% at 50% 100%,rgba(83,199,178,.05),transparent 60%),
+ linear-gradient(180deg,#070a10,#05070b 60%,#04060a);z-index:0}
+#stage{position:fixed;inset:0;z-index:1}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity .6s ease}
+.slide.on{opacity:1}
+.slide.d0{background:radial-gradient(130% 120% at 30% 30%,#8a3a10 0%,#4a1f08 55%,#100501 100%)}
+.slide.d1{background:radial-gradient(130% 120% at 70% 25%,#0f6e4a 0%,#0a4a33 55%,#04160e 100%)}
+.slide.d2{background:radial-gradient(130% 120% at 50% 20%,#8a6410 0%,#5a4108 55%,#1d1503 100%)}
+.slide.d3{background:radial-gradient(130% 120% at 40% 70%,#7a1040 0%,#4a0a28 55%,#16020a 100%)}
+.slide.d4,.slide.d5{background:radial-gradient(120% 110% at 50% 35%,#101825 0%,#0a0f18 60%,#05070b 100%)}
+.emoji{font-size:9vw;margin-bottom:2vh;filter:drop-shadow(0 .8vh 2vh rgba(0,0,0,.65))}
+.slide h2{font-size:6vw;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;text-shadow:0 .4vh 1.6vh rgba(0,0,0,.7)}
+.slide .sub{font-size:1.9vw;letter-spacing:.45em;color:var(--teal);text-transform:uppercase;margin-top:.6vh}
+.slide p{color:var(--ink);opacity:.85;font-size:2vw;margin-top:1.2vh;font-style:italic}
+.slide.ad .box{border:.4vw dashed var(--gold-dim);border-radius:1.6vw;padding:5vh 8vw}
+.slide.ad h2{color:var(--gold)}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;justify-content:flex-end}
+.bgimg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.bgshade{position:absolute;inset:0;z-index:1;background:
+ linear-gradient(180deg,rgba(5,7,11,.55),rgba(5,7,11,.25) 45%,rgba(5,7,11,.75)),
+ radial-gradient(120% 90% at 50% 110%,rgba(0,0,0,.5),transparent 60%)}
+.photo .cap{position:relative;background:rgba(5,7,11,.8);border-top:1px solid var(--line);width:100%;padding:2.5vh 4vw}
+.photo .cap h2{font-size:3.5vw;color:var(--ink)}
+.photo .cap p{font-size:1.6vw;margin-top:.4vh;color:var(--dim)}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(5,7,11,.82);border-top:1px solid var(--line);font-size:12px;color:var(--dim);letter-spacing:.1em;z-index:5}
+#brand{color:var(--gold);text-transform:uppercase;font-weight:700;letter-spacing:.28em}
+#dots{display:flex;gap:6px;margin-left:auto;margin-right:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.badge{color:var(--teal)}
+.corner{position:fixed;width:3vh;height:3vh;border:2px solid var(--gold-dim);z-index:6}
+.k1{left:1vw;bottom:6vh;border-right:0;border-top:0}.k2{right:1vw;bottom:6vh;border-left:0;border-top:0}
+</style></head><body>
+<div class="vign"></div>
+<div class="corner k1"></div><div class="corner k2"></div>
+<div id="stage"></div>
+<div id="bar"><span id="brand">LA CAMPANA</span><span class="badge">● LIVE</span><span id="count"></span><span id="dots"></span></div>
+<script>
+const SLIDE_MS=6000, REFRESH_MS=60000;
+const demo=[
+ {h:'TACOS',p:'Hechos al momento · tortillas a mano',sub:'Hechos al momento',e:'🌮',d:0,img:'https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=1920&q=80&fm=jpg'},
+ {h:'MARGARITAS',p:'Cantina · house & premium',sub:'Cantina',e:'🍸',d:1,img:'https://images.unsplash.com/photo-1497534446932-c925b458314e?w=1920&q=80&fm=jpg'},
+ {h:'CHURROS',p:'Cinnamon sugar · fresh daily',sub:'Cinnamon Sugar',e:'🍮',d:2,img:'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1920&q=80&fm=jpg'},
+ {h:'AGUAS FRESCAS',p:'Horchata · jamaica · limonada',sub:'Horchata · Jamaica · Limonada',e:'🥣',d:3,img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=1920&q=80&fm=jpg'},
+ {h:'YOUR AD HERE',p:'Ad slot 1 — 6s slide',ad:1,d:4},
+ {h:'YOUR AD HERE',p:'Ad slot 2 — 6s slide',ad:1,d:5}
+];
+let slides=[], idx=0, timer=null;
+const stage=document.getElementById('stage'), bar=document.getElementById('bar'),
+ count=document.getElementById('count'), dots=document.getElementById('dots');
+function el(html){const d=document.createElement('div');d.innerHTML=html;return d.firstElementChild;}
+function build(){
+ stage.innerHTML='';
+ slides.forEach((s,k)=>{
+  let n;
+  if(s.url){ n=el('<div class="slide photo"><div class="cap"><h2></h2><p></p></div></div>');
+    n.style.backgroundImage='url("'+s.url+'")';
+    const h=n.querySelector('h2'), p=n.querySelector('p');
+    h.textContent=s.h||''; p.textContent=s.p||''; if(!s.h)h.style.display='none'; if(!s.p)p.style.display='none';
+  } else if(s.ad){ n=el('<div class="slide ad"><div class="box"><h2></h2><p></p></div></div>');
+    n.querySelector('h2').textContent=s.h; n.querySelector('p').textContent=s.p||'';
+  } else { n=el('<div class="slide"><div class="bgimg"></div><div class="bgshade"></div><div class="emoji"></div><h2></h2><div class="sub"></div><p></p></div>');
+    if(s.img){n.querySelector('.bgimg').style.backgroundImage='url("'+s.img+'")';n.classList.add('bg');}
+    n.querySelector('.emoji').textContent=s.e||''; n.querySelector('h2').textContent=s.h;
+    n.querySelector('.sub').textContent=s.sub||s.h; n.querySelector('p').textContent=s.p||''; }
+  const dm=demo[k]&&demo[k].d; if(dm!==undefined&&!s.url)n.classList.add('d'+dm);
+  stage.appendChild(n);
+ });
+ dots.innerHTML='';
+ for(let i=0;i<Math.min(slides.length,24);i++){const d=document.createElement('span');d.className='dot';dots.appendChild(d);}
+ count.textContent=slides.length+' slides · 6s each';
+}
+function show(i){
+ Array.from(stage.children).forEach((n,k)=>n.classList.toggle('on',k===i));
+ const ds=dots.children;
+ for(let k=0;k<ds.length;k++)ds[k].classList.toggle('on',k===i%ds.length && slides.length<=24);
+}
+function next(){ idx=(idx+1)%slides.length; show(idx); }
+function start(){ if(timer)clearInterval(timer); timer=setInterval(next,SLIDE_MS); idx=0; show(0); }
+async function loadPhotos(){
+ try{
+  const r=await fetch('/api/photos');
+  const j=await r.json();
+  const ph=(j.photos||[]).map(x=>({url:x.url,h:x.caption||'PROMOTED PHOTO',p:'Promoted photo · La Campana'}));
+  const want=JSON.stringify(slides.filter(s=>s.url));
+  const got=JSON.stringify(ph);
+  if(want!==got){ slides=demo.concat(ph); build(); if(idx>=slides.length)idx=0; show(idx); }
+ }catch(e){/* photos feed unreachable — demo slides keep playing */}
+}
+slides=demo.slice(); build(); show(0); start();
+loadPhotos(); setInterval(loadPhotos,REFRESH_MS);
+</script></body></html>
