@@ -1,58 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RESTAURANT MENU</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA CAMPANA — NOW PLAYING</title>
 <style>
-:root{--bg:#0a0e14;--panel:#121826;--line:#232c3f;--txt:#e8edf4;--dim:#8a97ab;--acc:#ffb347;--red:#ff5f56;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Arial,Helvetica,sans-serif;overflow:hidden;}
-.wrap{display:flex;flex-direction:column;height:100vh;padding:3vmin 4vmin;}
-header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--acc);padding-bottom:1.2vmin;}
-h1{font-size:4.2vmin;letter-spacing:.35em;font-weight:700;color:var(--acc);}
-.clock{font-size:3.4vmin;color:var(--dim);font-variant-numeric:tabular-nums;}
-.slide{flex:1;display:flex;flex-direction:column;justify-content:center;}
-.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:2.1vmin 0;border-bottom:1px solid var(--line);}
-.menu-item .name{font-size:4.6vmin;font-weight:600;}
-.menu-item .desc{font-size:2.4vmin;color:var(--dim);margin-top:.6vmin;}
-.menu-item .price{font-size:4.6vmin;color:var(--acc);font-weight:700;white-space:nowrap;margin-left:3vmin;}
-.tag{display:inline-block;font-size:1.9vmin;padding:.4vmin 1.4vmin;border:1px solid var(--acc);border-radius:2vmin;color:var(--acc);margin-left:1.6vmin;vertical-align:middle;}
-footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:1.4vmin;font-size:2.1vmin;color:var(--dim);}
-.dot{animation:blink 1.6s infinite;color:var(--red);}
-@keyframes blink{50%{opacity:.15;}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header><h1>RESTAURANT MENU</h1><div class="clock" id="clock">--:--</div></header>
-<div class="slide" id="slide"></div>
-<footer>
-  <div><span class="dot">&#9679;</span> DEMO DATA &mdash; menu items and specials coming soon</div>
-  <div id="updated">Last updated: --</div>
-</footer>
+:root{--gold:#caa45a;--gold-dim:rgba(202,164,90,.5);--teal:#53c7b2;--bg:#05070b;--ink:#eae4d6;--dim:#8f9aa6;--line:rgba(202,164,90,.25);--red:#d2504f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:Georgia,'Times New Roman',serif}
+.banner{position:fixed;top:0;left:0;right:0;text-align:center;font-size:3.4vmin;letter-spacing:.35em;font-weight:600;color:var(--gold);padding:2vmin 0;border-bottom:2px solid var(--gold);background:linear-gradient(180deg,rgba(10,14,22,.97),rgba(5,7,11,.9));z-index:5}
+.banner small{display:block;font-size:1.7vmin;letter-spacing:.55em;color:var(--teal);font-weight:400;margin-top:.2vmin}
+.stage{position:fixed;top:0;left:0;right:0;bottom:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:0;transition:opacity 1.2s}
+.slide.on{opacity:1}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.slide .shade{position:absolute;inset:0;z-index:1;background:
+ linear-gradient(180deg,rgba(5,7,11,.55),rgba(5,7,11,.25) 45%,rgba(5,7,11,.72)),
+ radial-gradient(120% 90% at 50% 110%,rgba(0,0,0,.55),transparent 60%)}
+.slide>.content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.slide h2{font-size:6.5vmin;letter-spacing:.28em;margin-top:2vmin;color:var(--ink);text-shadow:0 .4vmin 1.6vmin rgba(0,0,0,.85);font-weight:600}
+.slide .sub{font-size:2.2vmin;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-top:.6vmin;text-shadow:0 .3vh 1vh rgba(0,0,0,.8)}
+.slide p{font-size:3vmin;color:var(--ink);opacity:.9;margin-top:1.2vmin;max-width:80vmin;font-style:italic;text-shadow:0 .3vh 1vh rgba(0,0,0,.8)}
+.yourad{border:.5vmin dashed var(--gold-dim);border-radius:2vmin;padding:6vmin 10vmin}
+.yourad h2{color:var(--gold)}
+.promoted .photo{width:78vmin;height:58vmin;border-radius:1.5vmin;box-shadow:0 1vmin 4vmin rgba(0,0,0,.75);background:#1a222e;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:3vmin;letter-spacing:.2em}
+.promoted h2{font-size:5vmin}
+.dots{position:fixed;bottom:8vmin;left:0;right:0;display:flex;justify-content:center;gap:1.6vmin;z-index:5}
+.dots span{width:1.6vmin;height:1.6vmin;border-radius:50%;background:var(--dim);opacity:.35;transition:all .4s}
+.dots span.on{background:var(--gold);opacity:1;box-shadow:0 0 1.6vmin var(--gold)}
+.foot{position:fixed;bottom:2vmin;left:0;right:0;display:flex;justify-content:space-between;padding:0 4vmin;font-size:2vmin;color:var(--dim);z-index:5;letter-spacing:.14em}
+.dot{animation:blink 1.6s infinite;color:var(--red)}
+@keyframes blink{50%{opacity:.15}}
+</style></head><body>
+<div class="banner">LA CAMPANA<small>COCINA Y CANTINA</small></div>
+<div class="stage">
+ <div class="slide"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=1920&q=80&fm=jpg')"></div><div class="shade"></div><div class="content"><h2>TACOS</h2><div class="sub">Hechos al momento</div><p>tortillas a mano &middot; todos los d&iacute;as</p></div></div>
+ <div class="slide"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1497534446932-c925b458314e?w=1920&q=80&fm=jpg')"></div><div class="shade"></div><div class="content"><h2>MARGARITAS</h2><div class="sub">Cantina</div><p>house &amp; premium</p></div></div>
+ <div class="slide"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1920&q=80&fm=jpg')"></div><div class="shade"></div><div class="content"><h2>POSTRES</h2><div class="sub">Cinnamon · cajeta · chocolate</div><p>fresh daily</p></div></div>
+ <div class="slide"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=1920&q=80&fm=jpg')"></div><div class="shade"></div><div class="content"><h2>AGUAS FRESCAS</h2><div class="sub">Horchata · Jamaica · Limonada</div><p>fresh pressed every morning</p></div></div>
+ <div class="slide s5"><div class="yourad"><h2>YOUR AD HERE</h2><p>Ad slot 1 &mdash; 6s slide</p></div></div>
+ <div class="slide s6"><div class="yourad"><h2>YOUR AD HERE</h2><p>Ad slot 2 &mdash; 6s slide</p></div></div>
+ <div class="slide s7 promoted"><div class="photo">PROMOTED PHOTO<br>(ads-photos/…)</div><h2>GUIESO</h2><p>Promoted photo &middot; La Campana</p></div>
+</div>
+<div class="dots" id="dots"></div>
+<div class="foot">
+ <div><span class="dot">&#9679;</span> DEMO DATA &mdash; ad loop (test)</div>
+ <div>6s per slide</div>
 </div>
 <script>
-var PAGES=[
- [
-  {n:"TOMATILLO SALSA",s:"House favorite &middot; salsa verde",d:"Salsa Verde de Tomatillo",p:"market",tag:"HOUSE FAVORITE"},
-  {n:"SALSA RANCHERA",s:"chile de &aacute;rbol &middot; guajillo &middot; laurel",p:"market",tag:"CLASSIC"},
-  {n:"SALSA ENCHILADA",s:"chile powder &middot; beef bouillon &middot; cumin",p:"market"},
-  {n:"SALSA BURITO-O",s:"marinara-style &middot; parsley &middot; chicken bouillon",p:"market"}
- ]
-];
-function clock(){var d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
-setInterval(clock,1000);clock();
-document.getElementById('updated').textContent='Last updated: 2026-12-07';
-function page(pi){
- var s=document.getElementById('slide');s.innerHTML='';
- (PAGES[pi]||[]).forEach(function(m){
-  var e=document.createElement('div');e.className='menu-item';
-  e.innerHTML='<div><span class="name">'+m.n+'</span>'+(m.tag?'<span class="tag">'+m.tag+'</span>':'')+'<div class="desc">'+(m.d||m.s||'')+'</div></div><div class="price">'+(m.p==='market'?'MARKET':'$'+m.p)+'</div>';
-  s.appendChild(e);
- });
-}
-page(0);
-</script>
-</body>
-</html>
+var S=document.querySelectorAll('.slide'),D=document.getElementById('dots');
+S.forEach(function(s){var d=document.createElement('span');D.appendChild(d);});
+var ds=document.querySelectorAll('#dots span'),i=-1;
+function rot(){for(var k=0;k<S.length;k++){S[k].classList.remove('on');ds[k].classList.remove('on');}i=(i+1)%S.length;S[i].classList.add('on');ds[i].classList.add('on');}
+rot();setInterval(rot,6000);
+</script></body></html>
