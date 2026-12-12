@@ -36,4 +36,93 @@ body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:Georgia,'
 .panel{opacity:1;transition:opacity .5s ease}
 .panel.out{opacity:0}
 </style></head><body>
-</body></html>
+<div class="vign"></div>
+<div class="frame"></div>
+<div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+<svg class="bell" width="120" height="120" viewBox="0 0 64 64"><path fill="#caa45a" d="M32 6c-8 0-14 6-14 14v7c0 4-2 8-5 11l-2 2v4h42v-4l-2-2c-3-3-5-7-5-11v-7C46 12 40 6 32 6z"/><path fill="#caa45a" d="M20 48c1 6 6 10 12 10s11-4 12-10H20z"/><circle cx="36" cy="44" r="4.2" fill="#caa45a"/></svg>
+<div class="sheet">
+  <div class="strip" id="strip"></div>
+  <div class="panel" id="panel"></div>
+  <div class="foot"><div>La Campana &bull; Cocina y Cantina</div><div><b>WEEKLY SPECIALS</b></div><div id="clock"></div></div>
+</div>
+<script>
+/* ============================================================
+   WEEKLY SPECIALS — EDIT HERE
+   Every special below is a REAL item at REAL price from the
+   La Campana menu book (G:\RABBIT_FILES\menu.txt).
+   To swap a day: change this array only. Fields:
+     day  : weekday name (MONDAY..SUNDAY)
+     name : headline shown on the photo
+     img  : food photo URL
+     items: [ [dish name, price, description], ... ]  (2-3 per day)
+   ============================================================ */
+const WEEKLY=[
+ {day:"MONDAY",name:"Lunes de Molcajete",img:"https://images.unsplash.com/photo-1600891964092-4316c288032e?w=1200&q=80&fm=jpg",
+  items:[
+   ["Molcajete","$25","Ribeye steak, grilled chicken breast, shrimp, chorizo, grilled veggies, shredded cheese & salsa verde. Served with rice and beans."],
+   ["Carne Asada","$17.50","Two pieces of skirt steak with grilled onions, rice, beans, romaine, avocados & pickled onions."],
+   ["Chori Dip","$6","Chorizo & melted cheese — small, perfect starter."]]},
+ {day:"TUESDAY",name:"Taco Tuesday",img:"https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=1200&q=80&fm=jpg",
+  items:[
+   ["Fish Tacos","$14","Grilled mahi-mahi topped with pico, citrus slaw, Campana sauce & avocado, served with white rice."],
+   ["Taquitos","$11","Four deep-fried chicken rolled tacos with romaine, pico, sour cream & Campana sauce."],
+   ["Fajita Quesadilla","$11","Chicken or steak, onions, bell peppers & cheese dip. Add shrimp $2."]]},
+ {day:"WEDNESDAY",name:"Game Night Bites",img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1200&q=80&fm=jpg",
+  items:[
+   ["Wings","$13","10 spicy breaded wings with celery & house ranch."],
+   ["Fiesta Nachos","$12","Grilled chicken, chorizo, cheese dip, sour cream & jalapeños."],
+   ["Queso Dip (large)","$10","Melted cheese, made to share."]]},
+ {day:"THURSDAY",name:"Bowl Night",img:"https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=1200&q=80&fm=jpg",
+  items:[
+   ["Build Your Own Bowl","$12","Pick your meat — al pastor, barbacoa, chorizo, grilled chicken & more — rice, beans and toppings."],
+   ["California Bowl","$12","Grilled mahi-mahi, white rice, avocado slices, citrus slaw, pico de gallo & Campana sauce."],
+   ["Campana Quesadilla","$11","Grilled chicken and Campana sauce, served with cheesy rice."]]},
+ {day:"FRIDAY",name:"Fajitas Friday",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=80&fm=jpg",
+  items:[
+   ["Fajitas (chicken or steak)","$13","Served with rice, beans, and salad."],
+   ["Monterrey","$16","Chicken, steak, and shrimp."],
+   ["Cowboy","$18","Steak, chicken, shrimp & mushrooms topped with cheese dip."]]},
+ {day:"SATURDAY",name:"Mariscos Saturday",img:"https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1200&q=80&fm=jpg",
+  items:[
+   ["Seafood Fajitas","$18.50","Grilled mahi-mahi, shrimp, crab, peppers & onions with rice, romaine, pico & sour cream."],
+   ["Enchiladas Nuevo León","$12","Three shrimp and crab enchiladas topped with cheese dip, lettuce, tomato & guacamole."],
+   ["Burrito Mississippi","$12","Shrimp, crab & rice topped with cheese dip, sour cream & jalapeños, served with steamed broccoli."]]},
+ {day:"SUNDAY",name:"Família Sunday",img:"https://images.unsplash.com/photo-1582169296194-e4d644c48063?w=1200&q=80&fm=jpg",
+  items:[
+   ["Enchiladas Supreme","$11","One chicken, one bean, one beef, one cheese enchilada, with romaine, pico & sour cream."],
+   ["Chimichanga (shredded chicken or beef)","$10","Rice, beans, romaine, pico, sour cream & cheese dip."],
+   ["Kids Eat Free","with any $12+ entrée","One kids' plate free per adult entrée — Sundays only."]]}
+];
+/* =================== END OF EDITABLE LIST =================== */
+
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const DAYS=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+const todayName=DAYS[new Date().getDay()];
+const ROTATE_MS=6000; // 6 seconds per day-panel
+
+const strip=document.getElementById("strip");
+strip.innerHTML=WEEKLY.map((d,i)=>`<div class="d" id="d${i}">${esc(d.day)}</div>`).join("");
+
+const panel=document.getElementById("panel");
+function render(i){
+  const d=WEEKLY[i];
+  const isToday=d.day===todayName;
+  panel.innerHTML=
+   `<div class="hero"><img src="${esc(d.img)}" alt="${esc(d.name)}">`+
+   (isToday?`<div class="today">TODAY &bull; HOY</div>`:"")+`
+   <h2>${esc(d.name)}</h2></div>`+
+   `<div class="cards">`+
+   d.items.map(([n,p,s])=>`<div class="card"><div class="nm">${esc(n)}</div><div class="pr${p.startsWith("with")?" promo":""}">${esc(p)}</div><div class="ds">${esc(s)}</div></div>`).join("")+`</div>`;
+  WEEKLY.forEach((_,j)=>document.getElementById("d"+j).classList.toggle("on",WEEKLY[j].day===todayName||j===i));
+}
+
+let cur=WEEKLY.findIndex(d=>d.day===todayName);
+if(cur<0)cur=0;
+render(cur);
+setInterval(()=>{
+  panel.classList.add("out");
+  setTimeout(()=>{cur=(cur+1)%WEEKLY.length;render(cur);panel.classList.remove("out");},500);
+},ROTATE_MS);
+function tick(){const n=new Date();document.getElementById("clock").textContent=n.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});}
+tick();setInterval(tick,15000);
+</script></body></html>

@@ -29,6 +29,7 @@ body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:Georgia,'
 .card{flex:1;background:linear-gradient(180deg,rgba(11,16,26,.92),rgba(7,10,16,.92));border:1px solid var(--line);border-top:2px solid var(--gold-dim);border-radius:.6vmin;padding:1.8vh 1.4vw;display:flex;flex-direction:column;min-width:0}
 .card .nm{font-size:2.7vmin;color:var(--ink);font-weight:700;letter-spacing:.04em}
 .card .pr{font-size:3.4vmin;color:var(--gold);margin:.8vh 0;white-space:nowrap}
+.card .pr.promo{font-size:2.2vmin;color:var(--teal)}
 .card .ds{font-size:1.85vmin;color:var(--dim);font-style:italic;line-height:1.35;overflow:hidden}
 .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:1vh;font-size:1.8vmin;color:var(--dim);letter-spacing:.22em;text-transform:uppercase}
 .foot b{color:var(--teal);font-weight:400}
@@ -115,4 +116,13 @@ function render(i){
   WEEKLY.forEach((_,j)=>document.getElementById("d"+j).classList.toggle("on",WEEKLY[j].day===todayName||j===i));
 }
 
-.cur{ }
+let cur=WEEKLY.findIndex(d=>d.day===todayName);
+if(cur<0)cur=0;
+render(cur);
+setInterval(()=>{
+  panel.classList.add("out");
+  setTimeout(()=>{cur=(cur+1)%WEEKLY.length;render(cur);panel.classList.remove("out");},500);
+},ROTATE_MS);
+function tick(){const n=new Date();document.getElementById("clock").textContent=n.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});}
+tick();setInterval(tick,15000);
+</script></body></html>
