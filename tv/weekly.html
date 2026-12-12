@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA CAMPANA — Weekly Specials</title>
+<style>
+:root{--gold:#caa45a;--gold-dim:rgba(202,164,90,.55);--teal:#53c7b2;--bg:#05070b;--card:#0b101a;--ink:#eae4d6;--dim:#8f9aa6;--line:rgba(202,164,90,.25)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:Georgia,'Times New Roman',serif}
+.vign{position:fixed;inset:0;background:
+ radial-gradient(120% 90% at 50% 0%,rgba(180,40,60,.10),transparent 55%),
+ radial-gradient(100% 80% at 50% 100%,rgba(83,199,178,.05),transparent 60%),
+ linear-gradient(180deg,#070a10,#05070b 60%,#04060a);z-index:0}
+.frame{position:fixed;inset:2.2vh 2.2vw;border:1px solid var(--line);z-index:2;pointer-events:none}
+.frame:before{content:"";position:fixed;inset:.9vh .9vw;border:2px solid var(--gold-dim)}
+.corner{position:fixed;width:3.4vh;height:3.4vh;border:2px solid var(--gold);z-index:3}
+.c1{top:1.2vh;left:1.2vw;border-right:0;border-bottom:0}.c2{top:1.2vh;right:1.2vw;border-left:0;border-bottom:0}
+.c3{bottom:1.2vh;left:1.2vw;border-right:0;border-top:0}.c4{bottom:1.2vh;right:1.2vw;border-left:0;border-top:0}
+.bell{position:fixed;right:3vw;top:2.6vh;opacity:.16;z-index:1}
+.sheet{position:relative;z-index:4;height:100vh;padding:3.6vh 4.6vw 2.6vh;display:flex;flex-direction:column}
+.strip{display:flex;gap:.5vw;justify-content:center;align-items:center;margin-bottom:1.2vh}
+.strip .d{font-size:1.9vmin;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;padding:.5vh 1.1vw;border:1px solid transparent;border-radius:.4vmin;white-space:nowrap}
+.strip .d.on{color:#05070b;background:var(--gold);border-color:var(--gold);font-weight:700;box-shadow:0 0 1.8vmin rgba(202,164,90,.45)}
+.hero{position:relative;height:38vh;border:1px solid var(--gold-dim);border-radius:.6vmin;overflow:hidden;box-shadow:0 .6vh 2.4vh rgba(0,0,0,.7);flex:none}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.15) 30%,rgba(5,7,11,.72))}
+.hero .today{position:absolute;top:1.4vh;left:1.4vw;z-index:2;background:var(--teal);color:#05070b;font-size:2vmin;letter-spacing:.32em;text-transform:uppercase;padding:.7vh 1.4vw;font-weight:700;border-radius:.4vmin;box-shadow:0 0 2vmin rgba(83,199,178,.5)}
+.hero h2{position:absolute;bottom:1.6vh;left:2vw;right:2vw;z-index:2;font-size:5.4vmin;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;text-shadow:0 .3vh 2vmin rgba(0,0,0,.85)}
+.cards{flex:1;display:flex;gap:1.2vw;align-items:stretch;margin:1.6vh 0 1.2vh;min-height:0}
+.card{flex:1;background:linear-gradient(180deg,rgba(11,16,26,.92),rgba(7,10,16,.92));border:1px solid var(--line);border-top:2px solid var(--gold-dim);border-radius:.6vmin;padding:1.8vh 1.4vw;display:flex;flex-direction:column;min-width:0}
+.card .nm{font-size:2.7vmin;color:var(--ink);font-weight:700;letter-spacing:.04em}
+.card .pr{font-size:3.4vmin;color:var(--gold);margin:.8vh 0;white-space:nowrap}
+.card .ds{font-size:1.85vmin;color:var(--dim);font-style:italic;line-height:1.35;overflow:hidden}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:1vh;font-size:1.8vmin;color:var(--dim);letter-spacing:.22em;text-transform:uppercase}
+.foot b{color:var(--teal);font-weight:400}
+.panel{opacity:1;transition:opacity .5s ease}
+.panel.out{opacity:0}
+</style></head><body>
+<div class="vign"></div>
+<div class="frame"></div>
+<div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+<svg class="bell" width="120" height="120" viewBox="0 0 64 64"><path fill="#caa45a" d="M32 6c-8 0-14 6-14 14v7c0 4-2 8-5 11l-2 2v4h42v-4l-2-2c-3-3-5-7-5-11v-7C46 12 40 6 32 6z"/><path fill="#caa45a" d="M20 48c1 6 6 10 12 10s11-4 12-10H20z"/><circle cx="36" cy="44" r="4.2" fill="#caa45a"/></svg>
+<div class="sheet">
+  <div class="strip" id="strip"></div>
+  <div class="panel" id="panel"></div>
+  <div class="foot"><div>La Campana &bull; Cocina y Cantina</div><div><b>WEEKLY SPECIALS</b></div><div id="clock"></div></div>
+</div>
+<script>
+/* ============================================================
+   WEEKLY SPECIALS — EDIT HERE
+   Every special below is a REAL item at REAL price from the
+   La Campana menu book (G:\RABBIT_FILES\menu.txt).
+   To swap a day: change this array only. Fields:
+     day  : weekday name (MONDAY..SUNDAY)
+     name : headline shown on the photo
+     img  : food photo URL
+     items: [ [dish name, price, description], ... ]  (2-3 per day)
+   ============================================================ */
+const WEEKLY=[
+ {day:"MONDAY",name:"Lunes de Molcajete",img:"https://images.unsplash.com/photo-1600891964092-4316c288032e?w=1200&q=80&fm=jpg",
+  items:[
+   ["Molcajete","$25","Ribeye steak, grilled chicken breast, shrimp, chorizo, grilled veggies, shredded cheese & salsa verde. Served with rice and beans."],
+   ["Carne Asada","$17.50","Two pieces of skirt steak with grilled onions, rice, beans, romaine, avocados & pickled onions."],
+   ["Chori Dip","$6","Chorizo & melted cheese — small, perfect starter."]]},
+ {day:"TUESDAY",name:"Taco Tuesday",img:"https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=1200&q=80&fm=jpg",
+  items:[
+   ["Fish Tacos","$14","Grilled mahi-mahi topped with pico, citrus slaw, Campana sauce & avocado, served with white rice."],
+   ["Taquitos","$11","Four deep-fried chicken rolled tacos with romaine, pico, sour cream & Campana sauce."],
+   ["Fajita Quesadilla","$11","Chicken or steak, onions, bell peppers & cheese dip. Add shrimp $2."]]},
+ {day:"WEDNESDAY",name:"Game Night Bites",img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1200&q=80&fm=jpg",
+  items:[
+   ["Wings","$13","10 spicy breaded wings with celery & house ranch."],
+   ["Fiesta Nachos","$12","Grilled chicken, chorizo, cheese dip, sour cream & jalapeños."],
+   ["Queso Dip (large)","$10","Melted cheese, made to share."]]},
+ {day:"THURSDAY",name:"Bowl Night",img:"https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=1200&q=80&fm=jpg",
+  items:[
+   ["Build Your Own Bowl","$12","Pick your meat — al pastor, barbacoa, chorizo, grilled chicken & more — rice, beans and toppings."],
+   ["California Bowl","$12","Grilled mahi-mahi, white rice, avocado slices, citrus slaw, pico de gallo & Campana sauce."],
+   ["Campana Quesadilla","$11","Grilled chicken and Campana sauce, served with cheesy rice."]]},
+ {day:"FRIDAY",name:"Fajitas Friday",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=80&fm=jpg",
+  items:[
+   ["Fajitas (chicken or steak)","$13","Served with rice, beans, and salad."],
+   ["Monterrey","$16","Chicken, steak, and shrimp."],
+   ["Cowboy","$18","Steak, chicken, shrimp & mushrooms topped with cheese dip."]]},
+ {day:"SATURDAY",name:"Mariscos Saturday",img:"https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1200&q=80&fm=jpg",
+  items:[
+   ["Seafood Fajitas","$18.50","Grilled mahi-mahi, shrimp, crab, peppers & onions with rice, romaine, pico & sour cream."],
+   ["Enchiladas Nuevo León","$12","Three shrimp and crab enchiladas topped with cheese dip, lettuce, tomato & guacamole."],
+   ["Burrito Mississippi","$12","Shrimp, crab & rice topped with cheese dip, sour cream & jalapeños, served with steamed broccoli."]]},
+ {day:"SUNDAY",name:"Família Sunday",img:"https://images.unsplash.com/photo-1582169296194-e4d644c48063?w=1200&q=80&fm=jpg",
+  items:[
+   ["Enchiladas Supreme","$11","One chicken, one bean, one beef, one cheese enchilada, with romaine, pico & sour cream."],
+   ["Chimichanga (shredded chicken or beef)","$10","Rice, beans, romaine, pico, sour cream & cheese dip."],
+   ["Kids Eat Free","with any $12+ entrée","One kids' plate free per adult entrée — Sundays only."]]}
+];
+/* =================== END OF EDITABLE LIST =================== */
+
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const DAYS=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+const todayName=DAYS[new Date().getDay()];
+const ROTATE_MS=6000; // 6 seconds per day-panel
+
+const strip=document.getElementById("strip");
+strip.innerHTML=WEEKLY.map((d,i)=>`<div class="d" id="d${i}">${esc(d.day)}</div>`).join("");
+
+const panel=document.getElementById("panel");
+function render(i){
+  const d=WEEKLY[i];
+  const isToday=d.day===todayName;
+  panel.innerHTML=
+   `<div class="hero"><img src="${esc(d.img)}" alt="${esc(d.name)}">`+
+   (isToday?`<div class="today">TODAY &bull; HOY</div>`:"")+`
+   <h2>${esc(d.name)}</h2></div>`+
+   `<div class="cards">`+
+   d.items.map(([n,p,s])=>`<div class="card"><div class="nm">${esc(n)}</div><div class="pr${p.startsWith("with")?" promo":""}">${esc(p)}</div><div class="ds">${esc(s)}</div></div>`).join("")+`</div>`;
+  WEEKLY.forEach((_,j)=>document.getElementById("d"+j).classList.toggle("on",WEEKLY[j].day===todayName||j===i));
+}
+
+.cur{ }
