@@ -5,224 +5,152 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>LA CAMPANA — Menu</title>
 <style>
-:root{
-  --gold:#caa45a; --teal:#53c7b2; --text:#f4f4f4;
-  --bg:#05070b;
-}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{
-  font-family:Georgia,'Times New Roman',serif;
-  color:var(--text); background:var(--bg); overflow:hidden;
-  background:
-    radial-gradient(1100px 800px at 15% 0%, rgba(180,40,60,.14), transparent 60%),
-    radial-gradient(900px 700px at 85% 95%, rgba(83,199,178,.10), transparent 60%),
-    var(--bg);
-}
-header{
-  display:flex; align-items:center; justify-content:space-between;
-  gap:16px; padding:1.4vh 3vw;
-  border-bottom:1px solid rgba(202,164,90,.25);
-  background:rgba(5,7,11,.72);
-}
-.brand{letter-spacing:.55vw; color:var(--gold); font-size:3.4vh; font-weight:bold;}
-.brand small{display:block; letter-spacing:.45vw; color:rgba(244,244,244,.75); font-size:1.5vh; margin-top:.4vh;}
-.hright{display:flex; align-items:center; gap:1.4vw;}
-#clock{font-size:2.4vh; color:rgba(244,244,244,.85); letter-spacing:.2vw;}
-#langBtn{
-  cursor:pointer; background:rgba(0,0,0,.4); color:var(--text);
-  border:1px solid rgba(202,164,90,.40); border-radius:999px; padding:.9vh 1.6vw;
-  font-family:inherit; font-size:1.9vh; letter-spacing:.2vw;
-}
-#stage{position:relative; height:calc(100vh - 12vh);}
-.slide{position:absolute; inset:0; display:none; padding:1.6vh 2.6vw 0;}
+:root{--gold:#caa45a;--teal:#53c7b2;--text:#f4f4f4;--bg:#05070b;}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--text);background:var(--bg);overflow:hidden;background:radial-gradient(1100px 800px at 15% 0%,rgba(180,40,60,.14),transparent 60%),radial-gradient(900px 700px at 85% 95%,rgba(83,199,178,.10),transparent 60%),var(--bg);}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:1.4vh 3vw;border-bottom:1px solid rgba(202,164,90,.25);background:rgba(5,7,11,.72);}
+.brand{letter-spacing:.55vw;color:var(--gold);font-size:3.4vh;font-weight:bold;}
+.brand small{display:block;letter-spacing:.45vw;color:rgba(244,244,244,.75);font-size:1.5vh;margin-top:.4vh;}
+.hright{display:flex;align-items:center;gap:1.4vw;}
+#clock{font-size:2.4vh;color:rgba(244,244,244,.85);letter-spacing:.2vw;}
+#langBtn{cursor:pointer;background:rgba(0,0,0,.4);color:var(--text);border:1px solid rgba(202,164,90,.40);border-radius:999px;padding:.9vh 1.6vw;font-family:inherit;font-size:1.9vh;letter-spacing:.2vw;}
+#stage{position:relative;height:calc(100vh - 12vh);}
+.slide{position:absolute;inset:0;display:none;padding:1.6vh 2.6vw 0;}
 .slide.on{display:block;}
-.slide h2{
-  margin:.6vh 0 1.2vh; text-align:center; color:var(--gold);
-  font-size:3.6vh; letter-spacing:.7vw; font-weight:normal;
-}
-.cols{display:grid; grid-template-columns:1fr 1fr; gap:0 3vw;}
-@media(max-width:820px){ .cols{grid-template-columns:1fr;} }
-.sec h3{
-  margin:.8vh 0 .4vh; color:var(--teal); font-size:2.9vh; letter-spacing:.35vw;
-  text-align:center; font-weight:bold;
-}
-.item{
-  display:flex; justify-content:space-between; gap:1.5vw;
-  border-bottom:1px dotted rgba(202,164,90,.35);
-  padding:.85vh .4vw;
-}
+.slide h2{margin:.6vh 0 1.2vh;text-align:center;color:var(--gold);font-size:3.6vh;letter-spacing:.7vw;font-weight:normal;}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 3vw;}
+@media(max-width:820px){.cols{grid-template-columns:1fr;}}
+.sec h3{margin:.8vh 0 .4vh;color:var(--teal);font-size:2.9vh;letter-spacing:.35vw;text-align:center;font-weight:bold;}
+.item{display:flex;justify-content:space-between;gap:1.5vw;border-bottom:1px dotted rgba(202,164,90,.35);padding:.85vh .4vw;}
 .sec .item:last-child{border-bottom:none;}
-.iname{font-size:2.35vh; font-weight:bold; letter-spacing:.06vw;}
-.idesc{font-size:1.7vh; color:rgba(244,244,4,.72); color:rgba(244,244,244,.72); margin-top:.35vh; line-height:1.3;}
-.price{white-space:nowrap; color:var(--gold); font-weight:900; font-size:2.35vh;}
-footer{
-  position:fixed; left:0; right:0; bottom:0; height:7.6vh;
-  display:flex; align-items:center; justify-content:space-between;
-  padding:0 3vw; border-top:1px solid rgba(202,164,90,.20);
-  background:rgba(5,7,11,.85); font-size:1.8vh; color:rgba(244,244,244,.75); letter-spacing:.15vw;
-}
-.dots{display:flex; gap:.7vw;}
-.dot{width:1.6vh; height:1.6vh; border-radius:50%; background:rgba(202,164,90,.25); cursor:pointer;}
+.iname{font-size:2.35vh;font-weight:bold;letter-spacing:.06vw;}
+.idesc{font-size:1.7vh;color:rgba(244,244,244,.72);margin-top:.35vh;line-height:1.3;}
+.price{white-space:nowrap;color:var(--gold);font-weight:900;font-size:2.35vh;}
+footer{position:fixed;left:0;right:0;bottom:0;height:7.6vh;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;border-top:1px solid rgba(202,164,90,.20);background:rgba(5,7,11,.85);font-size:1.8vh;color:rgba(244,244,244,.75);letter-spacing:.15vw;}
+.dots{display:flex;gap:.7vw;}
+.dot{width:1.6vh;height:1.6vh;border-radius:50%;background:rgba(202,164,90,.25);cursor:pointer;}
 .dot.on{background:var(--gold);}
-.arrow{
-  position:fixed; top:50%; transform:translateY(-50%);
-  border:1px solid rgba(202,164,90,.40); background:rgba(0,0,0,.45); color:var(--gold);
-  border-radius:999px; width:4.6vh; height:4.6vh; font-size:2.6vh; cursor:pointer;
-  display:flex; align-items:center; justify-content:center; user-select:none;
-  opacity:.55; z-index:5;
-}
+.arrow{position:fixed;top:50%;transform:translateY(-50%);border:1px solid rgba(202,164,90,.40);background:rgba(0,0,0,.45);color:var(--gold);border-radius:999px;width:4.6vh;height:4.6vh;font-size:2.6vh;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;opacity:.55;z-index:5;}
 .arrow:hover{opacity:1;}
-#prev{left:1vw;} #next{right:1vw;}
+#prev{left:1vw;}#next{right:1vw;}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">LA CAMPANA<small>COCINA Y CANTINA</small></div>
-  <div class="hright">
-    <div id="clock"></div>
-    <button id="langBtn">EN / ES</button>
-  </div>
+  <div class="hright"><div id="clock"></div><button id="langBtn">EN / ES</button></div>
 </header>
-<div id="stage"></div>
+<div id="stage">
+<div class="slide" id="s0"><h2 data-es="ENTRADAS · FAJITAS">STARTERS · FAJITAS</h2><div class="cols">
+<div class="sec"><h3 data-es="ENTRADAS">APPETIZERS</h3>
+<div class="item"><div><div class="iname" data-es="Guacamole (chico)">Guacamole (small)</div></div><div class="price">$6</div></div>
+<div class="item"><div><div class="iname" data-es="Guacamole (grande)">Guacamole (large)</div></div><div class="price">$10</div></div>
+<div class="item"><div><div class="iname" data-es="Queso (chico)">Queso Dip (small)</div></div><div class="price">$5</div></div>
+<div class="item"><div><div class="iname" data-es="Queso (grande)">Queso Dip (large)</div></div><div class="price">$10</div></div>
+<div class="item"><div><div class="iname" data-es="Chori queso (chico)">Chori Dip (small)</div></div><div class="price">$6</div></div>
+<div class="item"><div><div class="iname" data-es="Chori queso (grande)">Chori Dip (large)</div></div><div class="price">$11</div></div>
+<div class="item"><div><div class="iname" data-es="Nachos Fajita">Fajita Nachos</div><div class="idesc" data-es="Pollo o bistec, cebolla, pimientos y queso. Agrega camarón $2.50 · Hazlo supreme $1.50.">Chicken or steak, onions, bell peppers &amp; queso dip. Add shrimp $2.50 · Make it supreme $1.50.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Nachos Fiesta">Fiesta Nachos</div><div class="idesc" data-es="Pollo a la parrilla, chorizo, queso, crema y jalapeños.">Grilled chicken, chorizo, queso dip, sour cream &amp; jalapeños.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Alitas">Wings</div><div class="idesc" data-es="10 alitas empanizadas picantes con apio y ranch de la casa.">10 spicy breaded wings with celery &amp; house ranch.</div></div><div class="price">$13</div></div>
+<div class="item"><div><div class="iname" data-es="Queso Fundido">Queso Fundido</div><div class="idesc" data-es="Queso Chihuahua derretido, chorizo, y tu elección de bistec, pollo o pibil.">Melted queso Chihuahua, chorizo, and your choice of steak, chicken, or pibil.</div></div><div class="price">$13</div></div>
+</div>
+<div class="sec"><h3 data-es="SOPAS">SOUPS</h3>
+<div class="item"><div><div class="iname" data-es="Caldo de Pollo">Caldo de Pollo</div><div class="idesc" data-es="Pollo deshebrado, arroz, pico, aguacate en cubos y tiras de tortilla.">Shredded chicken, rice, pico, diced avocado &amp; tortilla strips.</div></div><div class="price">$9</div></div>
+</div>
+<div class="sec"><h3 data-es="FAJITAS">FAJITAS</h3>
+<div class="item"><div><div class="iname" data-es="Fajitas (pollo o bistec)">Fajitas (chicken or steak)</div><div class="idesc" data-es="Servidas con arroz, frijoles y ensalada.">Served with rice, beans, and salad.</div></div><div class="price">$13</div></div>
+<div class="item"><div><div class="iname" data-es="Monterrey">Monterrey</div><div class="idesc" data-es="Pollo, bistec y camarón.">Chicken, steak, and shrimp.</div></div><div class="price">$16</div></div>
+<div class="item"><div><div class="iname" data-es="Cowboy">Cowboy</div><div class="idesc" data-es="Bistec, pollo, camarón y champiñones con queso.">Steak, chicken, shrimp &amp; mushrooms topped with queso dip.</div></div><div class="price">$18</div></div>
+<div class="item"><div><div class="iname" data-es="Tropical">Tropical</div><div class="idesc" data-es="Bistec, pollo, camarón, cebolla, tocino canadiense y piña con queso.">Steak, chicken, shrimp, onion, Canadian bacon &amp; pineapple topped with queso dip.</div></div><div class="price">$18</div></div>
+</div>
+</div></div>
+<div class="slide" id="s1"><h2 data-es="QUESADILLAS · BURRITOS · BOWLS">QUESADILLAS · BURRITOS · BOWLS</h2><div class="cols">
+<div class="sec"><h3 data-es="QUESADILLAS">QUESADILLAS</h3>
+<div class="item"><div><div class="iname" data-es="Quesadilla Fajita">Fajita Quesadilla</div><div class="idesc" data-es="Pollo o bistec, cebolla, pimientos y queso. Agrega camarón $2.">Chicken or steak, onions, bell peppers &amp; queso dip. Add shrimp $2.</div></div><div class="price">$11</div></div>
+<div class="item"><div><div class="iname" data-es="Quesadilla Campana">Campana Quesadilla</div><div class="idesc" data-es="Pollo a la parrilla con salsa Campana, servido con arroz con queso.">Grilled chicken and Campana sauce, served with cheesy rice.</div></div><div class="price">$11</div></div>
+</div>
+<div class="sec"><h3 data-es="BURRITOS">BURRITOS</h3>
+<div class="item"><div><div class="iname" data-es="California">California</div><div class="idesc" data-es="Bistec o pollo, frijol negro, arroz, pico, queso, lechuga y crema. Agrega camarón $2.50.">Steak or chicken, black beans, rice, pico, queso dip, lettuce &amp; sour cream. Add shrimp $2.50.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Philly">Philly</div><div class="idesc" data-es="Bistec tipo Philly, cebolla, pimientos y champiñones. Con queso.">Philly steak, onions, peppers &amp; mushrooms. Topped with queso dip.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Campana">Campana</div><div class="idesc" data-es="Pollo o bistec con queso. Servido con arroz y frijoles.">Chicken or steak, topped with queso dip. Served with rice &amp; beans.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Asada">Asada</div><div class="idesc" data-es="Dos burritos de bistec con salsa verde o roja y queso. Servido con arroz.">Two steak burritos topped with salsa verde or roja and queso dip. Served with rice.</div></div><div class="price">$12</div></div>
+</div>
+<div class="sec"><h3 data-es="BOWLS">BOWLS</h3>
+<div class="item"><div><div class="iname" data-es="Bowl California">California Bowl</div><div class="idesc" data-es="Mahi-mahi a la parrilla, arroz blanco, aguacate, ensalada cítrica, pico de gallo y salsa Campana.">Grilled mahi-mahi, white rice, avocado slices, citrus slaw, pico de gallo &amp; Campana sauce.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Ensalada Taco">Taco Salad</div><div class="idesc" data-es="Carne molida, pollo deshebrado, bistec o pollo a la parrilla. Agrega verduras asadas.">Ground beef, shredded chicken, grilled steak or grilled chicken. Add grilled veggies.</div></div><div class="price">$10.50</div></div>
+<div class="item"><div><div class="iname" data-es="Ensalada de Pollo con Aguacate">Avocado Chicken Salad</div><div class="idesc" data-es="Pechuga a la parrilla, mezcla verde, aguacate, pepino y tomate.">Sliced grilled chicken breast, spring mix, avocado slices, cucumber &amp; tomato.</div></div><div class="price">$12</div></div>
+</div>
+</div></div>
+<div class="slide" id="s2"><h2 data-es="CORTES · LOS CLÁSICOS">STEAK · LOS CLÁSICOS</h2><div class="cols">
+<div class="sec"><h3 data-es="BISTEC">STEAK</h3>
+<div class="item"><div><div class="iname" data-es="Carne Asada">Carne Asada</div><div class="idesc" data-es="Dos piezas de arrachera con cebolla asada, arroz, frijoles, romana, aguacate y cebolla curtida.">Two pieces of skirt steak with grilled onions, rice, beans, romaine, avocados &amp; pickled onions.</div></div><div class="price">$17.50</div></div>
+<div class="item"><div><div class="iname" data-es="T-Bone Mexicano">T-Bone Mexicano</div><div class="idesc" data-es="T-bone con cebolla y pimientos, servido con arroz y frijoles.">T-bone steak topped with onions and peppers, served with rice &amp; beans.</div></div><div class="price">$17</div></div>
+<div class="item"><div><div class="iname" data-es="T-Bone Nuevo León">T-Bone Nuevo León</div><div class="idesc" data-es="T-bone servido con camarón, arroz y ensalada.">T-bone steak served with shrimp, rice, and salad.</div></div><div class="price">$18.50</div></div>
+<div class="item"><div><div class="iname" data-es="Molcajete">Molcajete</div><div class="idesc" data-es="Ribeye, pechuga a la parrilla, camarón, chorizo, verduras asadas, queso rallado y salsa verde. Con arroz y frijoles.">Ribeye steak, grilled chicken breast, shrimp, chorizo, grilled veggies, shredded cheese &amp; salsa verde. Served with rice and beans.</div></div><div class="price">$25</div></div>
+</div>
+<div class="sec"><h3 data-es="LOS CLÁSICOS">LOS CLÁSICOS</h3>
+<div class="item"><div><div class="iname" data-es="Taquitos">Taquitos</div><div class="idesc" data-es="Cuatro taquitos de pollo fritos con romana, pico, crema y salsa Campana.">Four deep-fried chicken rolled tacos with romaine, pico, sour cream &amp; Campana sauce.</div></div><div class="price">$11</div></div>
+<div class="item"><div><div class="iname" data-es="Enchiladas Supreme">Enchiladas Supreme</div><div class="idesc" data-es="Una de pollo, una de frijol, una de res y una de queso, con romana, pico y crema.">One chicken, one bean, one beef, one cheese enchilada, with romaine, pico &amp; sour cream.</div></div><div class="price">$11</div></div>
+<div class="item"><div><div class="iname" data-es="Enchiladas Verdes">Enchiladas Verdes</div><div class="idesc" data-es="Cuatro enchiladas de pollo a la parrilla con salsa verde, queso, aguacate y crema.">Four grilled chicken enchiladas topped with salsa verde, queso dip, avocado &amp; sour cream.</div></div><div class="price">$11</div></div>
+<div class="item"><div><div class="iname" data-es="Enchiladas Rancheras">Enchiladas Rancheras</div><div class="idesc" data-es="Dos enchiladas de queso con pibil y verduras, con arroz y frijoles.">Two cheese enchiladas topped with pibil &amp; veggies, with rice &amp; beans.</div></div><div class="price">$11</div></div>
+<div class="item"><div><div class="iname" data-es="Chimichanga (pollo deshebrado o res)">Chimichanga (shredded chicken or beef)</div><div class="idesc" data-es="Arroz, frijoles, romana, pico, crema y queso.">Rice, beans, romaine, pico, sour cream &amp; queso dip.</div></div><div class="price">$10</div></div>
+<div class="item"><div><div class="iname" data-es="Chimichanga (bistec o pollo a la parrilla)">Chimichanga (steak or grilled chicken)</div><div class="idesc" data-es="Arroz, frijoles, romana, pico, crema y queso.">Rice, beans, romaine, pico, sour cream &amp; queso dip.</div></div><div class="price">$14</div></div>
+<div class="item"><div><div class="iname" data-es="Chimichanga (camarón)">Chimichanga (shrimp)</div><div class="idesc" data-es="Arroz, frijoles, romana, pico, crema y queso.">Rice, beans, romaine, pico, sour cream &amp; queso dip.</div></div><div class="price">$13</div></div>
+</div>
+</div></div>
+<div class="slide" id="s3"><h2 data-es="ARMA TU BOWL · VEG · MARISCOS · POLLO">BUILD-YOUR-OWN · VEG · SEAFOOD · CHICKEN</h2><div class="cols">
+<div class="sec"><h3 data-es="ARMA TU BOWL">BUILD YOUR OWN BOWL</h3>
+<div class="item"><div><div class="iname" data-es="Arma tu Bowl">Build Your Own Bowl</div><div class="idesc" data-es="Carne o veggie: al pastor, barbacoa, chorizo, pollo a la parrilla, carne molida, pollo deshebrado, bistec, pork belly (+$1.50), camarón (+$2.50) o cangrejo (+$2.50). Arroz: blanco o mexicano. Frijoles: refritos, negros o pintos. Toppings: verduras, lechuga, crema, queso, jalapeños, aguacate, pico, elote asado, tomate, queso (+$1.50), guacamole (+$1.50). Salsas: tomatillo · árbol · piña picante · campana.">Meat or veggie: al pastor, barbacoa, chorizo, grilled chicken, ground beef, shredded chicken, steak, pork belly (+$1.50), shrimp (+$2.50) or crab (+$2.50). Rice: white or mexican. Beans: refried, black or pinto. Toppings: veggies, lettuce, sour cream, cheese, jalapeños, avocado, pico, roasted corn, tomato, queso dip (+$1.50), guacamole (+$1.50). Salsas: tomatillo · árbol · spicy pineapple · campana.</div></div><div class="price">$12</div></div>
+</div>
+<div class="sec"><h3 data-es="VEGETARIANO">VEGETARIAN</h3>
+<div class="item"><div><div class="iname" data-es="Enchiladas">Enchiladas</div><div class="idesc" data-es="Dos enchiladas rellenas de calabaza, zucchini, cebolla, pimientos y champiñón, con arroz, lechuga, pico y guacamole.">Two enchiladas stuffed with squash, zucchini, onion, peppers &amp; mushroom, with rice, lettuce, pico &amp; guac.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Quesadilla Veggie">Veggie Quesadilla</div><div class="idesc" data-es="Rellena de calabaza, zucchini, cebolla, pimiento y champiñón. Con arroz blanco.">Stuffed with squash, zucchini, onion, pepper &amp; mushrooms, served with white rice.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Nachos Garden">Garden Nachos</div><div class="idesc" data-es="Calabaza, zucchini, tomate, champiñón, pimientos y frijol negro, con queso y crema.">Squash, zucchini, tomato, mushrooms, peppers &amp; black beans, topped with queso dip &amp; sour cream.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Chiles Rellenos">Chiles Rellenos</div><div class="idesc" data-es="Dos chiles poblanos rellenos de queso con salsa roja. Con frijoles negros y arroz blanco.">Two poblano peppers stuffed with cheese, topped with red sauce, with black beans &amp; white rice.</div></div><div class="price">$14</div></div>
+</div>
+<div class="sec"><h3 data-es="MARISCOS">SEAFOOD</h3>
+<div class="item"><div><div class="iname" data-es="Enchiladas Nuevo León">Enchiladas Nuevo León</div><div class="idesc" data-es="Tres enchiladas de camarón y cangrejo con queso, lechuga, tomate y guacamole.">Three shrimp and crab enchiladas topped with queso dip, lettuce, tomato &amp; guacamole.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Burrito Mississippi">Burrito Mississippi</div><div class="idesc" data-es="Camarón, cangrejo y arroz con queso, crema y jalapeños, con brócoli al vapor.">Shrimp, crab &amp; rice topped with queso dip, sour cream &amp; jalapeños, served with steamed broccoli.</div></div><div class="price">$12</div></div>
+<div class="item"><div><div class="iname" data-es="Fajitas de Mariscos">Seafood Fajitas</div><div class="idesc" data-es="Mahi-mahi a la parrilla, camarón, cangrejo, pimientos y cebolla, con arroz, romana, pico y crema.">Grilled mahi-mahi, shrimp, crab, peppers &amp; onions with rice, romaine, pico &amp; sour cream.</div></div><div class="price">$18.50</div></div>
+<div class="item"><div><div class="iname" data-es="Tacos de Pescado">Fish Tacos</div><div class="idesc" data-es="Mahi-mahi a la parrilla con pico, ensalada cítrica, salsa Campana y aguacate. Con arroz blanco.">Grilled mahi-mahi topped with pico, citrus slaw, Campana sauce &amp; avocado, served with white rice.</div></div><div class="price">$14</div></div>
+</div>
+<div class="sec"><h3 data-es="POLLO">CHICKEN</h3>
+<div class="item"><div><div class="iname" data-es="Chori Pollo">Chori Pollo</div><div class="idesc" data-es="Pechuga sin hueso con chorizo y queso, con arroz, frijoles y una enchilada de queso.">Boneless chicken breast topped with chorizo &amp; queso dip, with rice, beans &amp; one cheese enchilada.</div></div><div class="price">$14.50</div></div>
+<div class="item"><div><div class="iname" data-es="Pollo Fundido">Pollo Fundido</div><div class="idesc" data-es="Pechuga con champiñón, cebolla, camarón y queso, con arroz y frijoles.">Chicken breast topped with mushrooms, onion, shrimp &amp; queso dip, served with rice &amp; beans.</div></div><div class="price">$14</div></div>
+<div class="item"><div><div class="iname" data-es="Especial Warrior">Warrior Special</div><div class="idesc" data-es="Pechuga a la parrilla con piña y queso, con arroz y brócoli al vapor.">Grilled chicken breast topped with pineapple &amp; queso dip, served with rice &amp; steamed broccoli.</div></div><div class="price">$13.50</div></div>
+<div class="item"><div><div class="iname" data-es="Especial Campana">Campana Special</div><div class="idesc" data-es="Pollo o bistec a la parrilla sobre arroz con queso.">Grilled chicken or steak served over rice topped with queso.</div></div><div class="price">$11</div></div>
+</div>
+</div></div>
+</div>
 <div class="arrow" id="prev">‹</div>
 <div class="arrow" id="next">›</div>
 <footer>
   <div id="pageLab"></div>
   <div class="dots" id="dots"></div>
-  <div>ASK ABOUT OUR DAILY SPECIALS · LA CAMPANA</div>
+  <div data-es="PREGUNTA POR NUESTROS ESPECIALES · LA CAMPANA">ASK ABOUT OUR DAILY SPECIALS · LA CAMPANA</div>
 </footer>
 <script>
-var MENU_GROUPS = [
- {title:{en:"STARTERS · FAJITAS",es:"ENTRADAS · FAJITAS"},sections:[
-  {h:{en:"APPETIZERS",es:"ENTRADAS"},items:[
-   ["Guacamole (small)","Guacamole (chico)","","","$6"],
-   ["Guacamole (large)","Guacamole (grande)","","","$10"],
-   ["Queso Dip (small)","Queso (chico)","","","$5"],
-   ["Queso Dip (large)","Queso (grande)","","","$10"],
-   ["Chori Dip (small)","Chori queso (chico)","","","$6"],
-   ["Chori Dip (large)","Chori queso (grande)","","","$11"],
-   ["Fajita Nachos","Nachos Fajita","Chicken or steak, onions, bell peppers & queso dip. Add shrimp $2.50 · Make it supreme $1.50.","Pollo o bistec, cebolla, pimientos y queso. Agrega camarón $2.50 · Hazlo supreme $1.50.","$12"],
-   ["Fiesta Nachos","Nachos Fiesta","Grilled chicken, chorizo, queso dip, sour cream & jalapeños.","Pollo a la parrilla, chorizo, queso, crema y jalapeños.","$12"],
-   ["Wings","Alitas","10 spicy breaded wings with celery & house ranch.","10 alitas empanizadas picantes con apio y ranch de la casa.","$13"],
-   ["Queso Fundido","Queso Fundido","Melted queso Chihuahua, chorizo, and your choice of steak, chicken, or pibil.","Queso Chihuahua derretido, chorizo, y tu elección de bistec, pollo o pibil.","$13"]
-  ]},
-  {h:{en:"SOUPS",es:"SOPAS"},items:[
-   ["Caldo de Pollo","Caldo de Pollo","Shredded chicken, rice, pico, diced avocado & tortilla strips.","Pollo deshebrado, arroz, pico, aguacate en cubos y tiras de tortilla.","$9"]
-  ]},
-  {h:{en:"FAJITAS",es:"FAJITAS"},items:[
-   ["Fajitas (chicken or steak)","Fajitas (pollo o bistec)","Served with rice, beans, and salad.","Servidas con arroz, frijoles y ensalada.","$13"],
-   ["Monterrey","Monterrey","Chicken, steak, and shrimp.","Pollo, bistec y camarón.","$16"],
-   ["Cowboy","Cowboy","Steak, chicken, shrimp & mushrooms topped with queso dip.","Bistec, pollo, camarón y champiñones con queso.","$18"],
-   ["Tropical","Tropical","Steak, chicken, shrimp, onion, Canadian bacon & pineapple topped with queso dip.","Bistec, pollo, camarón, cebolla, tocino canadiense y piña con queso.","$18"]
-  ]}
- ]},
- {title:{en:"QUESADILLAS · BURRITOS · BOWLS",es:"QUESADILLAS · BURRITOS · BOWLS"},sections:[
-  {h:{en:"QUESADILLAS",es:"QUESADILLAS"},items:[
-   ["Fajita Quesadilla","Quesadilla Fajita","Chicken or steak, onions, bell peppers & queso dip. Add shrimp $2.","Pollo o bistec, cebolla, pimientos y queso. Agrega camarón $2.","$11"],
-   ["Campana Quesadilla","Quesadilla Campana","Grilled chicken and Campana sauce, served with cheesy rice.","Pollo a la parrilla con salsa Campana, servido con arroz con queso.","$11"]
-  ]},
-  {h:{en:"BURRITOS",es:"BURRITOS"},items:[
-   ["California","California","Steak or chicken, black beans, rice, pico, queso dip, lettuce & sour cream. Add shrimp $2.50.","Bistec o pollo, frijol negro, arroz, pico, queso, lechuga y crema. Agrega camarón $2.50.","$12"],
-   ["Philly","Philly","Philly steak, onions, peppers & mushrooms. Topped with queso dip.","Bistec tipo Philly, cebolla, pimientos y champiñones. Con queso.","$12"],
-   ["Campana","Campana","Chicken or steak, topped with queso dip. Served with rice & beans.","Pollo o bistec con queso. Servido con arroz y frijoles.","$12"],
-   ["Asada","Asada","Two steak burritos topped with salsa verde or roja and queso dip. Served with rice.","Dos burritos de bistec con salsa verde o roja y queso. Servido con arroz.","$12"]
-  ]},
-  {h:{en:"BOWLS",es:"BOWLS"},items:[
-   ["California Bowl","Bowl California","Grilled mahi-mahi, white rice, avocado slices, citrus slaw, pico de gallo & Campana sauce.","Mahi-mahi a la parrilla, arroz blanco, aguacate, ensalada cítrica, pico de gallo y salsa Campana.","$12"],
-   ["Taco Salad","Ensalada Taco","Ground beef, shredded chicken, grilled steak or grilled chicken. Add grilled veggies.","Carne molida, pollo deshebrado, bistec o pollo a la parrilla. Agrega verduras asadas.","$10.50"],
-   ["Avocado Chicken Salad","Ensalada de Pollo con Aguacate","Sliced grilled chicken breast, spring mix, avocado slices, cucumber & tomato.","Pechuga a la parrilla, mezcla verde, aguacate, pepino y tomate.","$12"]
-  ]}
- ]},
- {title:{en:"STEAK · LOS CLÁSICOS",es:"CORTES · LOS CLÁSICOS"},sections:[
-  {h:{en:"STEAK",es:"BISTEC"},items:[
-   ["Carne Asada","Carne Asada","Two pieces of skirt steak with grilled onions, rice, beans, romaine, avocados & pickled onions.","Dos piezas de arrachera con cebolla asada, arroz, frijoles, romana, aguacate y cebolla curtida.","$17.50"],
-   ["T-Bone Mexicano","T-Bone Mexicano","T-bone steak topped with onions and peppers, served with rice & beans.","T-bone con cebolla y pimientos, servido con arroz y frijoles.","$17"],
-   ["T-Bone Nuevo León","T-Bone Nuevo León","T-bone steak served with shrimp, rice, and salad.","T-bone servido con camarón, arroz y ensalada.","$18.50"],
-   ["Molcajete","Molcajete","Ribeye steak, grilled chicken breast, shrimp, chorizo, grilled veggies, shredded cheese & salsa verde. Served with rice and beans.","Ribeye, pechuga a la parrilla, camarón, chorizo, verduras asadas, queso rallado y salsa verde. Con arroz y frijoles.","$25"]
-  ]},
-  {h:{en:"LOS CLÁSICOS",es:"LOS CLÁSICOS"},items:[
-   ["Taquitos","Taquitos","Four deep-fried chicken rolled tacos with romaine, pico, sour cream & Campana sauce.","Cuatro taquitos de pollo fritos con romana, pico, crema y salsa Campana.","$11"],
-   ["Enchiladas Supreme","Enchiladas Supreme","One chicken, one bean, one beef, one cheese enchilada, with romaine, pico & sour cream.","Una de pollo, una de frijol, una de res y una de queso, con romana, pico y crema.","$11"],
-   ["Enchiladas Verdes","Enchiladas Verdes","Four grilled chicken enchiladas topped with salsa verde, queso dip, avocado & sour cream.","Cuatro enchiladas de pollo a la parrilla con salsa verde, queso, aguacate y crema.","$11"],
-   ["Enchiladas Rancheras","Enchiladas Rancheras","Two cheese enchiladas topped with pibil & veggies, with rice & beans.","Dos enchiladas de queso con pibil y verduras, con arroz y frijoles.","$11"],
-   ["Chimichanga (shredded chicken or beef)","Chimichanga (pollo deshebrado o res)","Rice, beans, romaine, pico, sour cream & queso dip.","Arroz, frijoles, romana, pico, crema y queso.","$10"],
-   ["Chimichanga (steak or grilled chicken)","Chimichanga (bistec o pollo a la parrilla)","Rice, beans, romaine, pico, sour cream & queso dip.","Arroz, frijoles, romana, pico, crema y queso.","$14"],
-   ["Chimichanga (shrimp)","Chimichanga (camarón)","Rice, beans, romaine, pico, sour cream & queso dip.","Arroz, frijoles, romana, pico, crema y queso.","$13"]
-  ]}
- ]},
- {title:{en:"BUILD-YOUR-OWN · VEG · SEAFOOD · CHICKEN",es:"ARMA TU BOWL · VEG · MARISCOS · POLLO"},sections:[
-  {h:{en:"BUILD YOUR OWN BOWL",es:"ARMA TU BOWL"},items:[
-   ["Build Your Own Bowl","Arma tu Bowl","Meat or veggie: al pastor, barbacoa, chorizo, grilled chicken, ground beef, shredded chicken, steak, pork belly (+$1.50), shrimp (+$2.50) or crab (+$2.50). Rice: white or mexican. Beans: refried, black or pinto. Toppings: veggies, lettuce, sour cream, cheese, jalapeños, avocado, pico, roasted corn, tomato, queso dip (+$1.50), guacamole (+$1.50). Salsas: tomatillo · árbol · spicy pineapple · campana.","Carne o veggie: al pastor, barbacoa, chorizo, pollo a la parrilla, carne molida, pollo deshebrado, bistec, pork belly (+$1.50), camarón (+$2.50) o cangrejo (+$2.50). Arroz: blanco o mexicano. Frijoles: refritos, negros o pintos. Toppings: verduras, lechuga, crema, queso, jalapeños, aguacate, pico, elote asado, tomate, queso (+$1.50), guacamole (+$1.50). Salsas: tomatillo · árbol · piña picante · campana.","$12"]
-  ]},
-  {h:{en:"VEGETARIAN",es:"VEGETARIANO"},items:[
-   ["Enchiladas","Enchiladas","Two enchiladas stuffed with squash, zucchini, onion, peppers & mushroom, with rice, lettuce, pico & guac.","Dos enchiladas rellenas de calabaza, zucchini, cebolla, pimientos y champiñón, con arroz, lechuga, pico y guacamole.","$12"],
-   ["Veggie Quesadilla","Quesadilla Veggie","Stuffed with squash, zucchini, onion, pepper & mushrooms, served with white rice.","Rellena de calabaza, zucchini, cebolla, pimiento y champiñón. Con arroz blanco.","$12"],
-   ["Garden Nachos","Nachos Garden","Squash, zucchini, tomato, mushrooms, peppers & black beans, topped with queso dip & sour cream.","Calabaza, zucchini, tomate, champiñón, pimientos y frijol negro, con queso y crema.","$12"],
-   ["Chiles Rellenos","Chiles Rellenos","Two poblano peppers stuffed with cheese, topped with red sauce, with black beans & white rice.","Dos chiles poblanos rellenos de queso con salsa roja. Con frijoles negros y arroz blanco.","$14"]
-  ]},
-  {h:{en:"SEAFOOD",es:"MARISCOS"},items:[
-   ["Enchiladas Nuevo León","Enchiladas Nuevo León","Three shrimp and crab enchiladas topped with queso dip, lettuce, tomato & guacamole.","Tres enchiladas de camarón y cangrejo con queso, lechuga, tomate y guacamole.","$12"],
-   ["Burrito Mississippi","Burrito Mississippi","Shrimp, crab & rice topped with queso dip, sour cream & jalapeños, served with steamed broccoli.","Camarón, cangrejo y arroz con queso, crema y jalapeños, con brócoli al vapor.","$12"],
-   ["Seafood Fajitas","Fajitas de Mariscos","Grilled mahi-mahi, shrimp, crab, peppers & onions with rice, romaine, pico & sour cream.","Mahi-mahi a la parrilla, camarón, cangrejo, pimientos y cebolla, con arroz, romana, pico y crema.","$18.50"],
-   ["Fish Tacos","Tacos de Pescado","Grilled mahi-mahi topped with pico, citrus slaw, Campana sauce & avocado, served with white rice.","Mahi-mahi a la parrilla con pico, ensalada cítrica, salsa Campana y aguacate. Con arroz blanco.","$14"]
-  ]},
-  {h:{en:"CHICKEN",es:"POLLO"},items:[
-   ["Chori Pollo","Chori Pollo","Boneless chicken breast topped with chorizo & queso dip, with rice, beans & one cheese enchilada.","Pechuga sin hueso con chorizo y queso, con arroz, frijoles y una enchilada de queso.","$14.50"],
-   ["Pollo Fundido","Pollo Fundido","Chicken breast topped with mushrooms, onion, shrimp & queso dip, served with rice & beans.","Pechuga con champiñón, cebolla, camarón y queso, con arroz y frijoles.","$14"],
-   ["Warrior Special","Especial Warrior","Grilled chicken breast topped with pineapple & queso dip, served with rice & steamed broccoli.","Pechuga a la parrilla con piña y queso, con arroz y brócoli al vapor.","$13.50"],
-   ["Campana Special","Especial Campana","Grilled chicken or steak served over rice topped with queso.","Pollo o bistec a la parrilla sobre arroz con queso.","$11"]
-  ]}
- ]}
-];
-function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-var lang="en", page=0, timer;
-function build(){
-  var st=document.getElementById("stage"); st.innerHTML="";
-  document.getElementById("dots").innerHTML="";
-  MENU_GROUPS.forEach(function(g,i){
-    var sl=document.createElement("div"); sl.className="slide";
-    var html="<h2>"+esc(g.title[lang])+"</h2><div class='cols'>";
-    g.sections.forEach(function(s){
-      html+="<div class='sec'><h3>"+esc(s.h[lang])+"</h3>";
-      s.items.forEach(function(it){
-        var name=(lang==="en")?it[0]:it[1];
-        var desc=(lang==="en")?(it[2]||""):(it[3]||"");
-        var price=it[4];
-        html+="<div class='item'><div><div class='iname'>"+esc(name)+"</div>"+
-              (desc?"<div class='idesc'>"+esc(desc)+"</div>":"")+"</div>"+
-              "<div class='price'>"+esc(price)+"</div></div>";
-      });
-      html+="</div>";
-    });
-    html+="</div>";
-    sl.innerHTML=html; st.appendChild(sl);
-    var d=document.createElement("div"); d.className="dot"; d.onclick=function(){show(i);};
-    document.getElementById("dots").appendChild(d);
-  });
-  show(0);
+var lang="en",page=0,timer;
+function t(el){if(lang==="es"){el.dataset.en=el.dataset.en||el.textContent;el.textContent=el.getAttribute("data-es")||el.dataset.en;}else if(el.dataset.en){el.textContent=el.dataset.en;}}
+function setLang(){
+  document.querySelectorAll(".iname,.idesc,.sec h3,.slide h2,footer div:last-child").forEach(t);
+  document.getElementById("langBtn").textContent=(lang==="en")?"EN / ES":"ES / EN";
 }
 function show(i){
-  var sl=document.querySelectorAll(".slide"), ds=document.querySelectorAll(".dot");
+  var sl=document.querySelectorAll(".slide"),ds=document.querySelectorAll(".dot");
   if(!sl.length)return;
   page=(i+sl.length)%sl.length;
-  for(var k=0;k<sl.length;k++){ sl[k].classList.toggle("on",k===page); ds[k].classList.toggle("on",k===page); }
+  for(var k=0;k<sl.length;k++){sl[k].classList.toggle("on",k===page);ds[k].classList.toggle("on",k===page);}
   document.getElementById("pageLab").textContent=(lang==="en"?"PAGE ":"PÁGINA ")+(page+1)+" / "+sl.length;
 }
-function tick(){
-  document.getElementById("clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-}
-document.getElementById("next").onclick=function(){show(page+1);reset();};
-document.getElementById("prev").onclick=function(){show(page-1);reset();};
-document.getElementById("langBtn").onclick=function(){lang=(lang==="en")?"es":"en";build();};
-document.addEventListener("keydown",function(e){
-  if(e.key=="ArrowRight"){show(page+1);reset();}
-  if(e.key==="ArrowLeft"){show(page-1);reset();}
-  if(e.key==="l"||e.key==="L"){lang=(lang==="en")?"es":"en";build();}
-});
+function tick(){document.getElementById("clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
+document.getElementById("next").onclick=function(){show(page+1);};
+document.getElementById("prev").onclick=function(){show(page-1);};
+document.getElementById("langBtn").onclick=function(){lang=(lang==="en")?"es":"en";setLang();};
+document.addEventListener("keydown",function(e){if(e.key=="ArrowRight")show(page+1);if(e.key=="ArrowLeft")show(page-1);if(e.key==="l"||e.key==="L"){lang=(lang==="en")?"es":"en";setLang();}});
+(function(){var d=document.getElementById("dots");var n=document.querySelectorAll(".slide").length;for(var i=0;i<n;i++){(function(i){var b=document.createElement("div");b.className="dot";b.onclick=function(){show(i);};d.appendChild(b);})(i);}show(0);})();
 function reset(){clearInterval(timer);timer=setInterval(function(){show(page+1);},20000);}
-tick(); setInterval(tick,1000);
-build(); reset();
+tick();setInterval(tick,1000);reset();
 </script>
 </body>
 </html>
