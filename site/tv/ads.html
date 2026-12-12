@@ -21,6 +21,9 @@ body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Arial,Helvetic
 .s4{background:radial-gradient(120% 120% at 40% 70%,#7a1040 0%,#4a0a28 55%,#1a040e 100%);}
 .s5{background:radial-gradient(120% 120% at 60% 40%,#123a6e 0%,#0a2548 55%,#040e1d 100%);}
 .s6{background:radial-gradient(120% 120% at 30% 60%,#3a1a6e 0%,#251048 55%,#0d0519 100%);}
+.s7{background:radial-gradient(120% 120% at 50% 35%,#6e1a1a 0%,#3d0e0e 55%,#150404 100%);}
+.promoted .photo{max-width:78vmin;max-height:58vmin;border-radius:1.5vmin;box-shadow:0 1vmin 4vmin rgba(0,0,0,.7);object-fit:contain;}
+.promoted h2{font-size:5vmin;}
 .yourad{border:.5vmin dashed var(--acc);border-radius:2vmin;padding:6vmin 10vmin;}
 .yourad h2{color:var(--acc);}
 .dots{position:fixed;bottom:6vmin;left:0;right:0;display:flex;justify-content:center;gap:1.6vmin;z-index:5;}
@@ -38,13 +41,14 @@ body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Arial,Helvetic
   <div class="slide s2"><div class="art">&#127864;</div><h2>MARGARITAS</h2><p>Cantina &middot; house &amp; premium</p></div>
   <div class="slide s3"><div class="art">&#127854;</div><h2>CHURROS</h2><p>Cinnamon sugar &middot; fresh daily</p></div>
   <div class="slide s4"><div class="art">&#129379;</div><h2>AGUAS FRESCAS</h2><p>Horchata &middot; jamaica &middot; limonada</p></div>
-  <div class="slide s5"><div class="yourad"><h2>YOUR AD HERE</h2><p>Ad slot 1 &mdash; 15s slide</p></div></div>
-  <div class="slide s6"><div class="yourad"><h2>YOUR AD HERE</h2><p>Ad slot 2 &mdash; 15s slide</p></div></div>
+  <div class="slide s5"><div class="yourad"><h2>YOUR AD HERE</h2><p>Ad slot 1 &mdash; 6s slide</p></div></div>
+  <div class="slide s6"><div class="yourad"><h2>YOUR AD HERE</h2><p>Ad slot 2 &mdash; 6s slide</p></div></div>
+  <div class="slide s7 promoted"><img class="photo" src="./ads-photos/20261207_211215.jpg" alt="Guieso"><h2>GUIESO</h2><p>Promoted photo &middot; La Campana</p></div>
 </div>
 <div class="dots" id="dots"></div>
 <div class="foot">
   <div><span class="dot">&#9679;</span> DEMO DATA &mdash; ad loop (test)</div>
-  <div>15s per slide</div>
+  <div>6s per slide</div>
 </div>
 <script>
 var S=document.querySelectorAll('.slide'),D=document.getElementById('dots');
@@ -54,7 +58,7 @@ function rot(){
  for(var k=0;k<S.length;k++){S[k].classList.remove('on');ds[k].classList.remove('on');}
  i=(i+1)%S.length;S[i].classList.add('on');ds[i].classList.add('on');
 }
-rot();setInterval(rot,15000);
+rot();setInterval(rot,6000);
 </script>
 </body>
 </html>
