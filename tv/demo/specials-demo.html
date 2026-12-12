@@ -1,1 +1,69 @@
-PLACEHOLDER_SPECIALS
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="300">
+<title>DAILY SPECIALS</title>
+<style>
+:root{--gold:#caa45a;--gold-dim:rgba(202,164,90,.5);--teal:#53c7b2;--bg:#05070b;--panel:#0c121d;--ink:#eae4d6;--dim:#8f9aa6;--line:rgba(202,164,90,.25);--red:#d2504f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:Georgia,'Times New Roman',serif}
+.vign{position:fixed;inset:0;background:
+ radial-gradient(120% 90% at 50% 0%,rgba(180,40,60,.10),transparent 55%),
+ radial-gradient(100% 80% at 50% 100%,rgba(83,199,178,.05),transparent 60%),
+ linear-gradient(180deg,#070a10,#05070b 60%,#04060a);z-index:0}
+.hero{position:fixed;inset:0;z-index:0}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) brightness(.85)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,11,.97) 0%,rgba(5,7,11,.93) 26%,rgba(5,7,11,.72) 46%,rgba(5,7,11,.18) 72%,rgba(5,7,11,.08) 100%)}
+.frame{position:fixed;inset:2.2vh 2.2vw;border:1px solid var(--line);z-index:2;pointer-events:none}
+.frame:before{content:"";position:fixed;inset:.9vh .9vw;border:2px solid var(--gold-dim)}
+.wrap{position:relative;z-index:4;display:flex;flex-direction:column;height:100vh;padding:3.4vmin 4vmin}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--gold);padding-bottom:1.2vmin}
+.brand{font-size:3.4vmin;letter-spacing:.28em;color:var(--gold)}
+.clock{font-size:3.2vmin;color:var(--dim);font-variant-numeric:tabular-nums}
+.date{text-align:left;font-size:2.4vmin;letter-spacing:.3em;color:var(--teal);margin:1.6vmin 0 .6vmin;text-transform:uppercase}
+h2{text-align:left;font-size:2.8vmin;letter-spacing:.45em;color:var(--dim);font-weight:400;margin-bottom:1.6vmin;font-style:italic}
+.slide{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:62vw}
+.sp{display:flex;justify-content:space-between;align-items:baseline;padding:2vmin 2vmin;border-radius:.6vmin;transition:background .6s,box-shadow .6s}
+.sp .nm{font-size:4.6vmin;font-weight:600}
+.sp .desc{font-size:2.3vmin;color:var(--dim);margin-top:.5vmin;font-style:italic;letter-spacing:.06em}
+.sp .pr{font-size:4.6vmin;color:var(--gold);font-weight:700;white-space:nowrap}
+.sp.on{background:rgba(12,18,29,.82);box-shadow:0 0 2.2vmin rgba(202,164,90,.28);border-left:4px solid var(--teal)}
+.sp.on .nm{color:var(--gold)}
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:1.4vmin;font-size:2.1vmin;color:var(--dim);align-items:center;letter-spacing:.14em}
+.dot{animation:blink 1.6s infinite;color:var(--red)}
+.badge{border:1px solid var(--red);color:var(--red);font-size:1.9vmin;padding:.4vmin 1.4vmin;border-radius:.6vmin;letter-spacing:.15em}
+@keyframes blink{50%{opacity:.15}}
+</style></head><body>
+<div class="vign"></div>
+<div class="hero"><img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=1920&q=80&fm=jpg" alt="tacos"></div>
+<div class="frame"></div>
+<div class="wrap">
+<header><div class="brand">LA CAMPANA &bull; COCINA Y CANTINA</div><div><span class="badge">DEMO DATA</span></div><div class="clock" id="clock">--:--</div></header>
+<div class="date" id="date"></div>
+<h2>Daily Specials</h2>
+<div class="slide" id="slide"></div>
+<footer>
+ <div><span class="dot">&#9679;</span> DEMO DATA &mdash; specials board (test)</div>
+ <div>Rotates every 4s &middot; auto-refresh 5 min</div>
+</footer></div>
+<script>
+var SP=[
+ {n:"TACO TUESDAY",s:"street tacos &middot; all day",p:"9.99"},
+ {n:"2x1 MARGARITAS",s:"house margarita &middot; all day",p:"2x1"},
+ {n:"FAMILY COMBO",s:"feeds 4 &middot; tacos + arroz + frijoles",p:"24.99"},
+ {n:"CARNE ASADA",s:"arrachera &middot; cebollitas &middot; tortillas hechas a mano",p:"12.99"},
+ {n:"KIDS EAT FREE",s:"kids menu &middot; with adult plate",p:"FREE"}
+];
+function clock(){var d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+setInterval(clock,1000);clock();
+document.getElementById('date').textContent=new Date().toLocaleDateString([], {weekday:'long',year:'numeric',month:'long',day:'numeric'}).toUpperCase();
+var els=[];
+SP.forEach(function(x){
+ var e=document.createElement('div');e.className='sp';
+ e.innerHTML='<div><span class="nm">'+x.n+'</span><div class="desc">'+x.s+'</div></div><div class="pr">'+(x.p==='FREE'?'FREE':(x.p==='2x1'?'2x1':'$'+x.p))+'</div>';
+ document.getElementById('slide').appendChild(e);els.push(e);
+});
+var i=-1;
+function rot(){els.forEach(function(e){e.classList.remove('on');});i=(i+1)%els.length;els[i].classList.add('on');}
+rot();setInterval(rot,4000);
+</script></body></html>
