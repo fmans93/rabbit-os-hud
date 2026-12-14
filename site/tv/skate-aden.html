@@ -207,17 +207,17 @@ scene.add(floor);
   curb.position.set(sd*7.6, 0.14, -30);
   scene.add(curb);
 });
-/* lane dash markers (recycled) */
+/* lane dash markers (recycled, pre-spread down the lane) */
 var dashes = [];
 [-2.1, 2.1].forEach(function(lx){
   for(var i=0; i<18; i++){
     var dmesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 2.6), lam(0xfff0cd, 0x40351f));
-    dmesh.position.set(lx*2.09, 0.03, 0);
+    dmesh.position.set(lx*2.09, 0.03, -i*8);
     scene.add(dmesh);
     dashes.push(dmesh);
   }
 });
-/* corridor posts with warm lamps (recycled) */
+/* corridor posts with warm lamps (recycled, on the lane EDGES) */
 var posts = [];
 [-1, 1].forEach(function(sd){
   for(var i=0; i<8; i++){
@@ -234,6 +234,7 @@ var posts = [];
     var pl = new THREE.PointLight(0xffd27a, 0.35, 26);
     pl.position.set(sd*-0.7, 9.2, 0);
     grp.add(pl);
+    grp.position.set(sd*7.2, 0, -i*18);
     scene.add(grp);
     posts.push(grp);
   }
@@ -255,6 +256,7 @@ for(var pi=0; pi<7; pi++){
     flag.position.set(-11 + f2*2, 8.35, 0);
     grp.add(flag);
   }
+  grp.position.z = -pi*22;
   scene.add(grp);
   papel.push({grp:grp, ph:pi*0.9});
 }
