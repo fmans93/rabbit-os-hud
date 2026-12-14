@@ -2,14 +2,18 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LA CAMPANA — Weekly Specials</title>
+<!-- Background photo: "04Agave tequilana Agave field Yukatan" by Laslovarga, Wikimedia Commons, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:04Agave_tequilana_Agave_field_Yukatan.jpg) -->
 <style>
-:root{--gold:#caa45a;--gold-dim:rgba(202,164,90,.55);--teal:#53c7b2;--bg:#05070b;--card:#0b101a;--ink:#eae4d6;--dim:#8f9aa6;--line:rgba(202,164,90,.25)}
+:root{--gold:#caa45a;--gold-dim:rgba(202,164,90,.55);--teal:#53c7b2;--bg:#05070b;--card:#0b101a;--ink:#eae4d6;--dim:#8f9aa6;--line:rgba(202,164,90,.25);
+--agave:url("https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/04Agave_tequilana_Agave_field_Yukatan.jpg/1920px-04Agave_tequilana_Agave_field_Yukatan.jpg")}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:Georgia,'Times New Roman',serif}
 .vign{position:fixed;inset:0;background:
+ linear-gradient(180deg,rgba(6,26,16,.82),rgba(4,14,9,.88) 60%,rgba(3,12,8,.92)),
+ var(--agave),
  radial-gradient(120% 90% at 50% 0%,rgba(180,40,60,.10),transparent 55%),
- radial-gradient(100% 80% at 50% 100%,rgba(83,199,178,.05),transparent 60%),
- linear-gradient(180deg,#070a10,#05070b 60%,#04060a);z-index:0}
+ radial-gradient(100% 80% at 50% 100%,rgba(83,199,178,.05),transparent 60%);
+ background-size:cover,cover,auto,auto;background-position:center,center,center,center;z-index:0}
 .frame{position:fixed;inset:2.2vh 2.2vw;border:1px solid var(--line);z-index:2;pointer-events:none}
 .frame:before{content:"";position:fixed;inset:.9vh .9vw;border:2px solid var(--gold-dim)}
 .corner{position:fixed;width:3.4vh;height:3.4vh;border:2px solid var(--gold);z-index:3}
@@ -26,7 +30,7 @@ body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:Georgia,'
 .hero .today{position:absolute;top:1.4vh;left:1.4vw;z-index:2;background:var(--teal);color:#05070b;font-size:2vmin;letter-spacing:.32em;text-transform:uppercase;padding:.7vh 1.4vw;font-weight:700;border-radius:.4vmin;box-shadow:0 0 2vmin rgba(83,199,178,.5)}
 .hero h2{position:absolute;bottom:1.6vh;left:2vw;right:2vw;z-index:2;font-size:5.4vmin;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;text-shadow:0 .3vh 2vmin rgba(0,0,0,.85)}
 .cards{flex:1;display:flex;gap:1.2vw;align-items:stretch;margin:1.6vh 0 1.2vh;min-height:0}
-.card{flex:1;background:linear-gradient(180deg,rgba(11,16,26,.92),rgba(7,10,16,.92));border:1px solid var(--line);border-top:2px solid var(--gold-dim);border-radius:.6vmin;padding:1.8vh 1.4vw;display:flex;flex-direction:column;min-width:0}
+.card{flex:1;background:linear-gradient(180deg,rgba(10,22,16,.94),rgba(6,13,10,.94));border:1px solid var(--line);border-top:2px solid var(--gold-dim);border-radius:.6vmin;padding:1.8vh 1.4vw;display:flex;flex-direction:column;min-width:0}
 .card .nm{font-size:2.7vmin;color:var(--ink);font-weight:700;letter-spacing:.04em}
 .card .pr{font-size:3.4vmin;color:var(--gold);margin:.8vh 0;white-space:nowrap}
 .card .pr.promo{font-size:2.2vmin;color:var(--teal)}
