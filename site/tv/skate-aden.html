@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>SKATE CAMPEÓN — ADEN</title>
 <style>
-  html,body{margin:0;padding:0;height:100%;background:#1a120a;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;}
+  html,body{margin:0;padding:0;height:100%;background:#0f1a10;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;}
   #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
   canvas{width:min(100vw, calc(100vh * 0.75));display:block;}
 </style>
@@ -15,21 +15,33 @@
 <script>
 (function(){
 "use strict";
+/* SKATE CAMPEÓN — ADEN · 3D restyle
+   Presentation modeled on the ChiliChase v3 reference (three.js WebGL downhill:
+   perspective camera riding behind the player, real depth foreshortening).
+   Same game rules as before: jump/double-jump/slide, taco/horchata/pepper
+   pickups + combos, ¡CERCA! near-miss bonus, waiter cart, swinging door,
+   rolling cup, overhead TACOS banner, lit weekly-specials marquee board,
+   best score in localStorage. NEW: ◀ ▶ (or A/D) steer Aden across the lane. */
 var cvs = document.getElementById('c'), ctx = cvs.getContext('2d');
-var W = 480, H = 640, GROUND = 520;
-var HORIZON = 320, VPX = 470; /* vanishing point: far end of the downhill lane (right) */
-var KSPAN = 456; /* logical-x span mapped to depth 0..1: far spawn (x=520) -> d=0.10, at Aden (x=110) -> d=1 */
+var W = 480, H = 640;
+/* ===== BEHIND-THE-PLAYER 3D CAMERA ===== */
+var VPX = 240;      /* vanishing point x (lane center, mid-screen) */
+var HORIZON = 246;  /* far end of the lane */
+var GROUND = 588;   /* Aden's feet at the near plane (lane depth 1) */
+var LANEW = 38;     /* px per lane unit at the near plane */
 var STATE = 'menu';
 var score = 0, best = 0, speed = 5.5, frame = 0, spawnT = 60;
 var obstacles = [], pickups = [], parts = [], pops = [];
 try { best = parseInt(localStorage.getItem('skateAdenBest')||'0',10)||0; } catch(e){}
-var px = 110, py = GROUND, vy = 0, jumping = false, jumpsLeft = 0, sliding = false, slideHeld = false;
+var alane = 0, alv = 0, steer = 0;
+var py = GROUND, vy = 0, jumping = false, jumpsLeft = 0, sliding = false, slideHeld = false;
 var GRAV = 0.6, JUMP_V = -11.5, DJ_V = -9.6;
 var bgX = 0, shake = 0, squashT = 0, combo = 0, comboBest = 0;
+function ax(){ return VPX + alane*LANEW; }
 
 var COLORS = {gold:'#f2b632', greenD:'#1f5636', red:'#c0392b', cream:'#f7e9c9'};
 
-/* ============ WEEKLY SPECIALS (from approved tv/weekly.html, prices verbatim) ============ */
+/* ===== WEEKLY SPECIALS (prices verbatim from approved tv/weekly.html) ===== */
 var WEEKLY=[
  {day:"MONDAY",name:"Lunes de Molcajete",items:[
    ["Molcajete","$25"],["Carne Asada","$17.50"],["Chori Dip","$6"]]},
@@ -50,11 +62,11 @@ var DAYS=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"
 var TODAY = DAYS[new Date().getDay()];
 var todaySp = WEEKLY.filter(function(d){return d.day===TODAY;})[0] || WEEKLY[0];
 var marqueeText = 'HOY · TODAY: ' + todaySp.name + '  —  ' + todaySp.items.map(function(it){return it[0] + ' ' + it[1];}).join('  ·  ');
-/* ================================ */
 
 function reset(){
   score = 0; speed = 6.5; frame = 0; spawnT = 60;
   obstacles = []; pickups = []; parts = []; pops = [];
+  alane = 0; alv = 0; steer = 0;
   py = GROUND; vy = 0; jumping = false; jumpsLeft = 0; sliding = false;
   bgX = 0; shake = 0; squashT = 0; combo = 0; comboBest = 0;
 }
@@ -63,8 +75,8 @@ function doJump(){
   if(!jumping){ vy = JUMP_V; jumping = true; jumpsLeft = 1; squashT = 6; }
   else if(jumpsLeft > 0){
     vy = DJ_V; jumpsLeft = 0; squashT = 4;
-    pop(px, py - 74, '¡DOBLE SALTO!');
-    for(var i=0;i<6;i++) parts.push({x:px, y:py, vx:(Math.random()-0.5)*3, vy:Math.random()*2+1, life:14, c:'rgba(255,255,255,0.7)'});
+    pop(ax(), py - 74, '¡DOBLE SALTO!');
+    for(var i=0;i<6;i++) parts.push({x:ax(), y:py, vx:(Math.random()-0.5)*3, vy:Math.random()*2+1, life:14, c:'rgba(255,255,255,0.7)'});
   }
 }
 
@@ -78,48 +90,43 @@ function inputAction(topHalf){
 window.addEventListener('keydown', function(e){
   if(e.code==='Space'||e.code==='ArrowUp'){ e.preventDefault(); inputAction(true); }
   if(e.code==='ArrowDown'||e.code==='KeyS'){ e.preventDefault(); slideHeld = true; }
+  if(e.code==='ArrowLeft'||e.code==='KeyA'){ e.preventDefault(); steer = -1; }
+  if(e.code==='ArrowRight'||e.code==='KeyD'){ e.preventDefault(); steer = 1; }
 });
-window.addEventListener('keyup', function(e){ if(e.code==='ArrowDown'||e.code==='KeyS') slideHeld = false; });
+window.addEventListener('keyup', function(e){
+  if(e.code==='ArrowDown'||e.code==='KeyS') slideHeld = false;
+  if(e.code==='ArrowLeft'||e.code==='KeyA'||e.code==='ArrowRight'||e.code==='KeyD') steer = 0;
+});
 document.addEventListener('pointerdown', function(e){ inputAction(e.clientY < window.innerHeight*0.62); });
 document.addEventListener('pointerup', function(){ slideHeld = false; });
 
 function hit(a,b){ return a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y; }
 function playerBox(){
-  if(sliding) return {x:px-15, y:py-30, w:30, h:30};
-  return {x:px-14, y:py-58, w:28, h:58};
+  var apl = alane*LANEW;
+  if(sliding) return {x:apl-15, y:py-30, w:30, h:30};
+  return {x:apl-14, y:py-58, w:28, h:58};
 }
 
 function pop(x,y,txt,c){ pops.push({x:x, y:y, txt:txt, life:36, c:c||'#fff'}); }
 
-/* ============ REAL pseudo-3D depth projection ============ */
-/* Every object keeps its ORIGINAL logical x (collision untouched). d = depth: 1 at Aden's plane,
-   0.10 at the far spawn. Rendering walks the object from the vanishing point (small, high on the
-   slope) down to the camera plane (full size, at GROUND), then past the camera (bigger, lower). */
-function depthOf(cx){ return 1 - (cx - px)/KSPAN; }
-function proj(cx){
-  var d = depthOf(cx);
-  var dc = Math.max(-0.3, Math.min(1.4, d));
-  var s, fy;
-  if(dc <= 1){
-    s = 0.13 + 0.87*Math.pow(dc, 1.35);
-    fy = HORIZON + (GROUND - HORIZON)*Math.pow(dc, 1.55);
-  } else {
-    s = 1 + 0.85*(dc - 1);
-    fy = GROUND + 90*(dc - 1);
-  }
-  if(dc < 0) fy = GROUND + (-dc)*260;
-  var w = Math.pow(Math.max(0, Math.min(1, dc)), 1.2);
-  var sx = VPX + (cx - VPX)*w;
-  var t = Math.max(0, Math.min(1, 1 - dc));
-  return { s:s, fy:fy, sx:sx, d:d, t:t };
+/* ===== depth projection (true perspective, camera behind Aden) =====
+   d: 0 = far end of the lane (vanishing point), 1 = Aden's plane, >1 = past
+   Aden toward the camera (object sweeps under/behind and exits low). */
+function proj(d, lane){
+  var z = Math.max(0.055, d);
+  var s = (z <= 1) ? (1/z) : z;
+  var baseY = (z <= 1) ? (HORIZON + (GROUND - HORIZON)/z)
+                       : (GROUND + (z - 1)*(GROUND - HORIZON)*1.15);
+  return { sx: VPX + lane*LANEW*s, baseY: baseY, s: s, fog: Math.max(0, Math.min(1, 1 - z)) };
 }
 
 function spawnPickupArc(){
   var kinds = ['taco','horchata','pepper'];
   var k = kinds[Math.floor(Math.random()*3)];
   var baseH = (Math.random()<0.5) ? 74 : 118;
+  var lane = (Math.random()*2 - 1)*2.4;
   for(var i=0;i<3;i++){
-    pickups.push({x:W+50+i*42, y:GROUND-baseH - (i===1?22:0), w:22, h:22, kind:k, t:Math.random()*6});
+    pickups.push({baseH: baseH + (i===1?22:0), lane: lane, d: 0.02 + i*0.055, kind: k, t: Math.random()*6, got:false});
   }
 }
 
@@ -129,14 +136,18 @@ function spawn(){
   if(frame < 900) t = (r<0.55) ? 0 : ((r<0.85) ? 1 : 4);
   else if(frame < 1800) t = (r<0.2) ? 0 : (r<0.38) ? 1 : (r<0.58) ? 2 : (r<0.78) ? 3 : 4;
   else t = Math.floor(r*8);
-  if(t===0) obstacles.push({x:W+40, y:GROUND-30, w:30, h:30, kind:'chili', vx:0});
-  else if(t===1) obstacles.push({x:W+40, y:GROUND-34, w:44, h:34, kind:'cup', vx:0});
-  else if(t===2) obstacles.push({x:W+40, y:GROUND-46, w:52, h:46, kind:'table', vx:0});
-  else if(t===3) obstacles.push({x:W+40, y:GROUND-52, w:36, h:52, kind:'chair', vx:0});
-  else if(t===4) obstacles.push({x:W+40, y:GROUND-110, w:64, h:64, kind:'sign', vx:0});
-  else if(t===5) obstacles.push({x:W+40, y:GROUND-32, w:34, h:32, kind:'roll', vx:2});
-  else if(t===6) obstacles.push({x:W+70, y:GROUND-44, w:48, h:44, kind:'cart', vx:2.4});
-  else obstacles.push({x:W+40, y:GROUND-72, w:18, h:72, kind:'door', vx:1.2, ph:Math.random()*6});
+  var lane = (Math.random()*2 - 1)*3.4;
+  function add(kind, w, h, lift){
+    obstacles.push({x:-w/2, y:-(lift+h), w:w, h:h, kind:kind, lane:lane, d:0.02, lift:lift||0, vx:0, bx:0});
+  }
+  if(t===0) add('chili',30,30,0);
+  else if(t===1) add('cup',44,34,0);
+  else if(t===2) add('table',52,46,0);
+  else if(t===3) add('chair',36,52,0);
+  else if(t===4) add('sign',64,64,46);
+  else if(t===5){ add('roll',34,32,0); obstacles[obstacles.length-1].vx = 2; }
+  else if(t===6){ add('cart',48,44,0); obstacles[obstacles.length-1].vx = 2.4; }
+  else { add('door',18,72,0); obstacles[obstacles.length-1].vx = 1.2; obstacles[obstacles.length-1].ph = Math.random()*6; }
   if(Math.random() < 0.45) spawnPickupArc();
 }
 
@@ -146,20 +157,25 @@ function update(){
   speed = Math.min(6.5 + frame/820, 14);
   bgX -= speed*0.62;
   score = Math.floor(frame/6);
+  /* steer across the lane (rider drifts back toward center) */
+  alv += steer*0.55; alv *= 0.86;
+  alane += alv;
+  if(alane < -4.2){ alane = -4.2; alv = 0; }
+  if(alane >  4.2){ alane =  4.2; alv = 0; }
   var i, o;
   for(i=0;i<obstacles.length;i++){
     o = obstacles[i];
-    o.x -= speed + (o.vx||0);
-    if(o.kind==='roll') o.t = (o.t||0) + 0.25;
-    if(o.kind==='door') o.ph += 0.09;
-    if(o.kind==='cart') o.x += Math.sin(o.x/30)*1.4;
+    o.d += speed*0.0019*(1 + (o.vx||0)*0.22);
+    if(o.kind==='roll'){ o.t = (o.t||0) + 0.25; }
+    if(o.kind==='door'){ o.ph += 0.09; o.bx = Math.sin(o.ph)*0.9; }
+    if(o.kind==='cart'){ o.bx = Math.sin(o.d*46)*0.55; }
   }
-  for(i=0;i<pickups.length;i++){
-    pickups[i].x -= speed;
-    pickups[i].t += 0.12;
+  for(i=0;i<pickups.length;i++){ pickups[i].d += speed*0.0019; pickups[i].t += 0.12; }
+  while(obstacles.length && obstacles[0].d > 1.4) obstacles.shift();
+  while(pickups.length && pickups[0].d > 1.25){
+    pickups.shift();
+    if(combo>0){ combo = 0; pop(ax(), py-90, 'COMBO LOST', '#e77f24'); }
   }
-  while(obstacles.length && obstacles[0].x < -90) obstacles.shift();
-  while(pickups.length && pickups[0].x < -30){ pickups.shift(); if(combo>0){ combo = 0; pop(px, py-90, 'COMBO LOST', '#e77f24'); } }
   spawnT -= 1;
   if(spawnT<=0){ spawn(); spawnT = 55 + Math.random()*40 - Math.min(frame/6000,22); }
   if(slideHeld && !jumping) sliding = true; else sliding = false;
@@ -168,48 +184,57 @@ function update(){
     if(py>=GROUND){
       py = GROUND; vy = 0; jumping = false;
       squashT = 9;
-      for(var s=0;s<8;s++) parts.push({x:px+(Math.random()-0.5)*24, y:GROUND-2, vx:(Math.random()-0.5)*4, vy:-Math.random()*3-1, life:16, c:'rgba(255,214,130,0.8)'});
+      for(var s2=0;s2<8;s2++) parts.push({x:ax()+(Math.random()-0.5)*24, y:GROUND-2, vx:(Math.random()-0.5)*4, vy:-Math.random()*3-1, life:16, c:'rgba(255,214,130,0.8)'});
     }
   }
   if(squashT>0) squashT--;
   if(shake>0) shake *= 0.85;
   var pbox = playerBox();
   for(i=0;i<pickups.length;i++){
-    if(!pickups[i].got && hit(pbox, {x:pickups[i].x, y:pickups[i].y, w:26, h:26})){
-      pickups[i].got = true;
-      combo++; if(combo>comboBest) comboBest = combo;
-      var mult = Math.min(combo, 5);
-      score += 50 * mult;
-      for(var g=0;g<7;g++) parts.push({x:pickups[i].x+11, y:pickups[i].y+11, vx:(Math.random()-0.5)*5, vy:(Math.random()-0.5)*5, life:18, c:'rgba(255,240,150,0.9)'});
-      if(combo>=2) pop(pickups[i].x, pickups[i].y-8, '¡TRICK! x'+combo, '#f2b632');
-      else pop(pickups[i].x, pickups[i].y-8, '+50', '#f7e9c9');
+    var pp = pickups[i];
+    if(!pp.got && pp.d >= 0.94 && pp.d <= 1.06){
+      var plx = pp.lane*LANEW;
+      if(hit(pbox, {x:plx-13, y:-pp.baseH, w:26, h:26})){
+        pp.got = true;
+        combo++; if(combo>comboBest) comboBest = combo;
+        var mult = Math.min(combo, 5);
+        score += 50 * mult;
+        for(var g=0;g<7;g++) parts.push({x:ax(), y:py - pp.baseH, vx:(Math.random()-0.5)*5, vy:(Math.random()-0.5)*5, life:18, c:'rgba(255,240,150,0.9)'});
+        if(combo>=2) pop(ax(), py - pp.baseH - 10, '¡TRICK! x'+combo, '#f2b632');
+        else pop(ax(), py - pp.baseH - 10, '+50', '#f7e9c9');
+      }
     }
   }
   for(i=pickups.length-1;i>=0;i--) if(pickups[i].got) pickups.splice(i,1);
   for(i=0;i<obstacles.length;i++){
     o = obstacles[i];
-    if(o.kind==='door') o.bx = o.x + Math.sin(o.ph)*44;
-    var ob = {x:o.x, y:o.y, w:o.w, h:o.h};
-    if(o.kind==='door') ob = {x:o.x + Math.sin(o.ph)*44, y:o.y, w:o.w, h:o.h};
-    if(hit(pbox, ob)){
-      STATE='over'; shake = 10;
-      if(combo>comboBest) comboBest = combo;
-      if(score>best){ best=score; try{localStorage.setItem('skateAdenBest',String(best));}catch(e){} }
-    } else if(!o.passed && o.x + o.w < pbox.x){
-      o.passed = true;
-      var clr;
-      if(ob.y + ob.h <= pbox.y) clr = pbox.y - (ob.y + ob.h);
-      else if(ob.y >= pbox.y + pbox.h) clr = ob.y - (pbox.y + pbox.h);
-      else clr = 99;
-      if(clr < 16){
-        shake = 5; score += 15;
-        pop(px, pbox.y - 12, '¡CERCA! +15', '#2e7d4f');
+    var olx = (o.lane + (o.bx||0))*LANEW;
+    var ob = {x: olx - o.w/2, y: o.y, w: o.w, h: o.h};
+    if(!o.hitDone && o.d >= 0.96 && o.d <= 1.06){
+      if(hit(pbox, ob)){
+        o.hitDone = true;
+        STATE='over'; shake = 10;
+        if(combo>comboBest) comboBest = combo;
+        if(score>best){ best=score; try{localStorage.setItem('skateAdenBest',String(best));}catch(e2){} }
+      }
+    }
+    if(!o.cercaDone && o.d > 1.06){
+      o.cercaDone = true;
+      if(STATE==='play'){
+        var clr;
+        if(ob.y + ob.h <= pbox.y) clr = pbox.y - (ob.y + ob.h);
+        else if(ob.y >= pbox.y + pbox.h) clr = ob.y - (pbox.y + pbox.h);
+        else clr = 99;
+        if(clr < 16){
+          shake = 5; score += 15;
+          pop(ax(), pbox.y - 12, '¡CERCA! +15', '#2e7d4f');
+        }
       }
     }
   }
 }
 
-/* ============ Pre-rendered realistic wall (drawn once) ============ */
+/* ===== pre-rendered far wall (far end of the corridor, drawn once) ===== */
 var WALLW = W + 160;
 var wallCvs = document.createElement('canvas');
 wallCvs.width = WALLW; wallCvs.height = GROUND;
@@ -258,9 +283,8 @@ wallCvs.width = WALLW; wallCvs.height = GROUND;
 })();
 
 function drawWall(){
-  var off = Math.floor((bgX*0.25 % WALLW + WALLW) % WALLW);
-  ctx.drawImage(wallCvs, -off, 0);
-  ctx.drawImage(wallCvs, WALLW - off, 0);
+  /* the far corridor wall, squeezed above the horizon */
+  ctx.drawImage(wallCvs, -20, 0, W+40, HORIZON+8);
 }
 
 function drawPapel(y){
@@ -278,8 +302,8 @@ function drawPapel(y){
   }
 }
 
-/* ============ Lit specials board (background) ============ */
-var BOARD = {x:278, y:196, w:172, h:118};
+/* ===== lit specials board (hangs on the far wall) ===== */
+var BOARD = {x:276, y:96, w:172, h:118};
 var marq = 0, marqW = 1;
 var tmpCvs = document.createElement('canvas'); tmpCvs.width=800; tmpCvs.height=40;
 (function(){ var tg = tmpCvs.getContext('2d'); tg.font='bold 13px sans-serif'; marqW = tg.measureText(marqueeText).width + 60; })();
@@ -289,9 +313,9 @@ function drawBoard(){
   var lampG = ctx.createRadialGradient(b.x+b.w/2, b.y-8, 2, b.x+b.w/2, b.y-8, 110);
   lampG.addColorStop(0,'rgba(255,220,140,0.5)');
   lampG.addColorStop(1,'rgba(255,220,140,0)');
-  ctx.fillStyle = lampG; ctx.fillRect(b.x-60, b.y-90, b.w+120, 190);
+  ctx.fillStyle = lampG; ctx.fillRect(b.x-60, b.y-70, b.w+120, 190);
   ctx.strokeStyle = '#3a2a16'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(b.x+b.w/2, 60); ctx.lineTo(b.x+b.w/2, b.y-14); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(b.x+b.w/2, 30); ctx.lineTo(b.x+b.w/2, b.y-14); ctx.stroke();
   ctx.fillStyle = '#2b2b2b'; ctx.beginPath(); ctx.arc(b.x+b.w/2, b.y-8, 7, 0, 7); ctx.fill();
   ctx.fillStyle = '#f7d774'; ctx.beginPath(); ctx.arc(b.x+b.w/2, b.y-6, 5, 0, 7); ctx.fill();
   ctx.fillStyle = '#4a2f18'; ctx.fillRect(b.x-6, b.y-6, b.w+12, b.h+12);
@@ -321,48 +345,76 @@ function drawBoard(){
   ctx.fillRect(b.x-4, b.y+b.h+4, b.w+12, 8);
 }
 
-/* ============ Downhill perspective floor (vanishing point, narrowing lane, depth rows) ============ */
+/* ===== the lane rushing toward the camera ===== */
 function drawFloor(){
   var fg = ctx.createLinearGradient(0, HORIZON, 0, H);
-  fg.addColorStop(0,'#c09055'); fg.addColorStop(0.45,'#8a5c2e'); fg.addColorStop(1,'#573517');
+  fg.addColorStop(0,'#7a4d26'); fg.addColorStop(0.4,'#5f3a1a'); fg.addColorStop(1,'#33200e');
   ctx.fillStyle = fg;
   ctx.beginPath();
-  ctx.moveTo(-80, H); ctx.lineTo(W+80, H);
-  ctx.lineTo(VPX+64, HORIZON); ctx.lineTo(VPX-64, HORIZON);
+  ctx.moveTo(-60, H); ctx.lineTo(W+60, H);
+  ctx.lineTo(VPX+340, HORIZON); ctx.lineTo(VPX-340, HORIZON);
   ctx.closePath(); ctx.fill();
-  /* converging lane-edge lines */
-  ctx.strokeStyle = 'rgba(30,16,4,0.55)'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(-80, H); ctx.lineTo(VPX-64, HORIZON); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(W+80, H); ctx.lineTo(VPX+64, HORIZON); ctx.stroke();
-  /* scrolling depth rows — perspective spacing, moving toward the camera */
+  /* perspective floor rows scrolling toward the camera */
   var phase = ((bgX*0.045) % 8 + 8) % 8;
-  for(var k=0; k<=8; k++){
-    var kk = ((k + phase) / 8) % 1;
-    if(kk < 0) kk += 1;
+  for(var k=0; k<=9; k++){
+    var kk = ((k + phase) / 9) % 1; if(kk < 0) kk += 1;
     var y = HORIZON + (H - HORIZON)*kk*kk;
     var f = (y - HORIZON) / (H - HORIZON);
-    var lX = (VPX-64) + (-80 - (VPX-64))*f;
-    var rX = (VPX+64) + (W+80 - (VPX+64))*f;
-    ctx.strokeStyle = 'rgba(0,0,0,0.16)'; ctx.lineWidth = 1 + 2*f;
-    ctx.beginPath(); ctx.moveTo(lX, y); ctx.lineTo(rX, y); ctx.stroke();
+    var half = 64 + 276*f;
+    ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 1 + 2.4*f;
+    ctx.beginPath(); ctx.moveTo(VPX-half, y); ctx.lineTo(VPX+half, y); ctx.stroke();
+  }
+  /* lane edge curbs (solid, converging to the vanishing point) */
+  for(var sd=-1; sd<=1; sd+=2){
+    ctx.fillStyle = '#cdb089';
+    ctx.beginPath();
+    ctx.moveTo(VPX+sd*56, HORIZON);
+    ctx.lineTo(VPX+sd*70, HORIZON);
+    ctx.lineTo(VPX+sd*196, H);
+    ctx.lineTo(VPX+sd*178, H);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath();
+    ctx.moveTo(VPX+sd*70, HORIZON);
+    ctx.lineTo(sd<0 ? -10 : W+10, HORIZON);
+    ctx.lineTo(sd<0 ? -10 : W+10, H);
+    ctx.lineTo(VPX+sd*196, H);
+    ctx.closePath(); ctx.fill();
+  }
+  /* dashed lane markers */
+  ctx.strokeStyle = 'rgba(255,240,205,0.35)'; ctx.lineWidth = 2;
+  for(var lm=-1; lm<=1; lm+=2){
+    for(var dd2=0.3; dd2<1.15; dd2+=0.15){
+      var p1 = proj(dd2, lm*2.1), p2 = proj(dd2+0.06, lm*2.1);
+      if(p1.baseY > H+20 || p2.baseY > H+20) continue;
+      ctx.beginPath(); ctx.moveTo(p1.sx, p1.baseY); ctx.lineTo(p2.sx, p2.baseY); ctx.stroke();
+    }
+  }
+  /* corridor posts along the lane edges (depth cue) */
+  for(var sp=-1; sp<=1; sp+=2){
+    for(var pd=0.85; pd<1.2; pd+=0.09){
+      var pf2 = proj(pd, sp*5.5);
+      var ph2 = 92*pf2.s;
+      ctx.fillStyle = 'rgba(28,17,7,0.82)';
+      ctx.fillRect(pf2.sx - 3.2*pf2.s, pf2.baseY - ph2, 6.4*pf2.s, ph2);
+      ctx.fillStyle = 'rgba(255,214,130,0.35)';
+      ctx.beginPath(); ctx.arc(pf2.sx, pf2.baseY - ph2, 3*pf2.s, 0, 7); ctx.fill();
+    }
   }
   /* warm haze where the lane drops away */
-  var dist = ctx.createLinearGradient(VPX, HORIZON, VPX-160, HORIZON+110);
-  dist.addColorStop(0,'rgba(255,214,150,0.4)'); dist.addColorStop(1,'rgba(255,214,150,0)');
-  ctx.fillStyle = dist;
-  ctx.beginPath(); ctx.moveTo(VPX-64, HORIZON); ctx.lineTo(VPX+64, HORIZON); ctx.lineTo(VPX-40, HORIZON+110); ctx.closePath(); ctx.fill();
+  var haze = ctx.createLinearGradient(0, HORIZON-26, 0, HORIZON+30);
+  haze.addColorStop(0,'rgba(255,214,150,0)');
+  haze.addColorStop(0.65,'rgba(255,214,150,0.55)');
+  haze.addColorStop(1,'rgba(255,214,150,0)');
+  ctx.fillStyle = haze; ctx.fillRect(0, HORIZON-26, W, 56);
   ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(0, H-8, W, 8);
 }
 
 function bg(){
   drawWall();
   drawBoard();
-  drawPapel(150);
+  drawPapel(104);
   drawFloor();
-  /* distance fog on the wall toward the vanishing point */
-  var fog = ctx.createLinearGradient(W*0.5, 0, W, 0);
-  fog.addColorStop(0,'rgba(255,208,140,0)'); fog.addColorStop(1,'rgba(255,208,140,0.24)');
-  ctx.fillStyle = fog; ctx.fillRect(W*0.5, 0, W*0.5, GROUND);
 }
 
 function shadow(cxw, y, w, a){
@@ -372,14 +424,12 @@ function shadow(cxw, y, w, a){
 
 function drawObstacle(o){
   ctx.save();
-  var dx = o.x;
-  if(o.kind==='door') dx = o.x + Math.sin(o.ph||0)*44;
-  var pf = proj(dx + o.w/2);
-  var feetY = pf.fy;
-  ctx.translate(pf.sx, feetY);
+  var pf = proj(o.d, o.lane + (o.bx||0));
+  if(pf.baseY < -240 || pf.baseY > H + 320){ ctx.restore(); return; }
+  ctx.translate(pf.sx, pf.baseY);
   ctx.scale(pf.s, pf.s);
-  ctx.translate(-(dx + o.w/2), -GROUND);
-  shadow(dx+o.w/2, GROUND+6, o.w*0.62, 0.3);
+  var dx = o.x;
+  shadow(0, 6, o.w*0.62, 0.3);
   if(o.kind==='chili'){
     var cg = ctx.createLinearGradient(o.x, o.y, o.x+o.w, o.y+o.h);
     cg.addColorStop(0,'#e2543f'); cg.addColorStop(1,'#8f2418');
@@ -446,12 +496,12 @@ function drawObstacle(o){
     ctx.fillStyle = '#caa45a'; ctx.beginPath(); ctx.arc(dx+o.w-4,o.y+o.h/2,3,0,7); ctx.fill();
   }
   ctx.restore();
-  /* depth shading: hazy wash on far obstacles */
-  if(pf.t > 0.2){
-    var topY = feetY - (GROUND - o.y)*pf.s;
-    ctx.globalAlpha = pf.t * 0.32;
+  /* distance haze on far objects */
+  if(pf.fog > 0.2){
+    var topY = pf.baseY - (o.lift + o.h)*pf.s;
+    ctx.globalAlpha = pf.fog * 0.32;
     ctx.fillStyle = 'rgb(255,210,145)';
-    ctx.fillRect(pf.sx - (o.w*pf.s)/2 - 3, topY-2, o.w*pf.s + 6, (GROUND - o.y + o.h)*pf.s + 6);
+    ctx.fillRect(pf.sx - (o.w*pf.s)/2 - 3, topY-2, o.w*pf.s + 6, (o.h + o.lift)*pf.s + 8);
     ctx.globalAlpha = 1;
   }
 }
@@ -459,12 +509,10 @@ function drawObstacle(o){
 function drawPickup(p){
   ctx.save();
   var bob = Math.sin(p.t)*3;
-  var pf = proj(p.x + 11);
-  var cx = p.x + 11, cy = p.y + 11 + bob;
+  var pf = proj(p.d, p.lane);
   var pulse = 0.5+0.3*Math.sin(p.t*2);
-  ctx.translate(pf.sx, pf.fy - (GROUND - cy)*pf.s);
+  ctx.translate(pf.sx, pf.baseY - (p.baseH - 11 + bob)*pf.s);
   ctx.scale(pf.s, pf.s);
-  ctx.translate(-cx, -cy);
   var glow = ctx.createRadialGradient(0,0,2,0,0,20);
   glow.addColorStop(0,'rgba(255,240,150,'+(0.35+pulse*0.3)+')');
   glow.addColorStop(1,'rgba(255,240,150,0)');
@@ -515,7 +563,7 @@ function drawSpeedStreaks(){
   for(var sI=0;sI<7;sI++){
     var prog = 1 - ((frame*speed*0.011 + sI*0.16) % 1);
     if(prog <= 0.02) continue;
-    var ang = -1.9 + sI*0.55; /* rays fanning out of the vanishing point */
+    var ang = -1.9 + sI*0.55;
     var r2 = 60 + prog*520;
     var x1 = VPX - Math.cos(ang)*40, y1 = HORIZON - Math.sin(ang)*40;
     var x2 = VPX - Math.cos(ang)*r2, y2 = HORIZON - Math.sin(ang)*r2;
@@ -526,51 +574,52 @@ function drawSpeedStreaks(){
 
 function drawAden(){
   ctx.save();
-  var cxp = px, feet = py;
+  var axp = ax();
+  var feet = py;
   var air = (GROUND - feet);
-  shadow(cxp, GROUND+6, Math.max(10, 22 - air*0.06), Math.max(0.12, 0.34 - air*0.0016));
-  ctx.fillStyle='#c8892b'; ctx.fillRect(cxp-22,feet-4,44,5);
-  ctx.fillStyle='#333';
-  ctx.beginPath(); ctx.arc(cxp-14,feet+2,4,0,7); ctx.fill();
-  ctx.beginPath(); ctx.arc(cxp+14,feet+2,4,0,7); ctx.fill();
-  var bobD = Math.sin(frame/9)*(jumping?0:2.2); /* subtle downhill bob */
-  var lean = (jumping ? -0.12 : (sliding ? 0.35 : Math.sin(frame/8)*0.04)) - 0.09; /* crouched forward lean into the slope */
+  shadow(axp, GROUND+6, Math.max(10, 22 - air*0.06), Math.max(0.12, 0.34 - air*0.0016));
+  var bobD = Math.sin(frame/9)*(jumping?0:2.2);
+  var lean = -alv*0.05 + (jumping ? 0.05 : Math.sin(frame/8)*0.02);
   var st = 0;
   if(jumping) st = Math.max(-0.16, Math.min(0.16, -vy*0.012));
   if(squashT>0) st = -0.22 * (squashT/9);
   var sxs = 1 - st, sys = 1 + st;
   if(sliding){ sxs = 1.25; sys = 0.55; }
-  ctx.translate(cxp, feet-2+bobD);
+  ctx.translate(axp, feet-2+bobD);
   ctx.rotate(lean);
   ctx.scale(sxs, sys);
   ctx.translate(0, sliding ? -2 : -6);
+  /* board + trucks seen from behind */
+  ctx.fillStyle='#c8892b'; ctx.fillRect(-22,-6,44,5);
+  ctx.fillStyle='#333'; ctx.fillRect(-17,-1,9,4); ctx.fillRect(8,-1,9,4);
+  ctx.fillStyle='rgba(0,0,0,0.2)'; ctx.fillRect(-22,-1,44,2);
   var bodyY = -34;
+  /* legs */
   ctx.strokeStyle='#274156'; ctx.lineWidth=5; ctx.lineCap='round';
-  ctx.beginPath(); ctx.moveTo(-4,bodyY+14); ctx.lineTo(-8,0); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(6,bodyY+14); ctx.lineTo(9,1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-5,bodyY+14); ctx.lineTo(-8,-2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(6,bodyY+14); ctx.lineTo(9,-2); ctx.stroke();
   var jg = ctx.createLinearGradient(0,bodyY,0,bodyY+20);
   jg.addColorStop(0,'#3b985f'); jg.addColorStop(1,'#256b41');
   ctx.fillStyle = jg; ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(-10,bodyY,20,20,6); else ctx.rect(-10,bodyY,20,20);
   ctx.fill();
+  /* arms — casual, pumping with the ride */
   ctx.strokeStyle='#f0c27a'; ctx.lineWidth=4;
-  var arm = jumping ? -2.2 : (sliding ? 1.2 : Math.sin(frame/6)*0.5);
-  ctx.save(); ctx.translate(-8,bodyY+4); ctx.rotate(arm-0.4); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-12,8); ctx.stroke(); ctx.restore();
-  ctx.save(); ctx.translate(8,bodyY+4); ctx.rotate(-arm+0.4); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(12,8); ctx.stroke(); ctx.restore();
-  var fg2 = ctx.createLinearGradient(-9,bodyY-18,9,bodyY);
+  var arm = jumping ? -2.4 : (sliding ? 1.4 : Math.sin(frame/6)*0.6);
+  ctx.save(); ctx.translate(-9,bodyY+3); ctx.rotate(1.15+arm); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-11,-6); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(9,bodyY+3); ctx.rotate(-1.15-arm); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(11,-6); ctx.stroke(); ctx.restore();
+  /* back of the head + cap (no face behind-view) */
+  var fg2 = ctx.createLinearGradient(0,bodyY-18,0,bodyY);
   fg2.addColorStop(0,'#fbd9a4'); fg2.addColorStop(1,'#eab877');
   ctx.fillStyle = fg2; ctx.beginPath(); ctx.arc(0,bodyY-9,9,0,7); ctx.fill();
   var capg = ctx.createLinearGradient(0,bodyY-20,0,bodyY-6);
   capg.addColorStop(0,'#e05a45'); capg.addColorStop(1,'#a02a1c');
-  ctx.fillStyle = capg; ctx.beginPath(); ctx.arc(0,bodyY-11,9,Math.PI,0); ctx.fill();
-  ctx.fillRect(2,bodyY-12,14,4);
-  ctx.fillStyle='#222';
-  ctx.beginPath(); ctx.arc(-3,bodyY-8,1.4,0,7); ctx.fill();
-  ctx.beginPath(); ctx.arc(3,bodyY-8,1.4,0,7); ctx.fill();
-  ctx.strokeStyle='#222'; ctx.beginPath(); ctx.arc(0,bodyY-5,3,0.2,Math.PI-0.2); ctx.stroke();
+  ctx.fillStyle = capg; ctx.beginPath(); ctx.arc(0,bodyY-9,9,Math.PI,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#a02a1c'; ctx.fillRect(-9, bodyY-11, 18, 3);
+  ctx.fillStyle='rgba(0,0,0,0.25)'; ctx.fillRect(-2, bodyY-9, 4, 6);
   ctx.restore();
   ctx.fillStyle=COLORS.gold; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
-  ctx.fillText('ADEN', px, py-(sliding?38:66));
+  ctx.fillText('ADEN', ax(), py-(sliding?38:66));
 }
 
 function hud(){
@@ -588,6 +637,7 @@ function hud(){
     ctx.fillText('TAP TOP / SPACE = JUMP — TAP AGAIN = DOUBLE', W/2, 190);
     ctx.fillText('TAP & HOLD BOTTOM (or ↓) = SLIDE', W/2, 214);
   }
+  drawSpeedStreaks();
 }
 
 function lighting(){
@@ -608,17 +658,18 @@ function menu(){
   ctx.fillStyle=COLORS.gold; ctx.font='18px sans-serif';
   ctx.fillText('DOWNHILL RUN THROUGH LA CAMPANA', W/2, 266);
   ctx.fillStyle='#fff'; ctx.font='bold 15px sans-serif';
-  ctx.fillText('TAP TOP / SPACE = JUMP (tap again = DOUBLE JUMP)', W/2, 310);
-  ctx.fillText('TAP & HOLD BOTTOM (or ↓) = SLIDE under traps', W/2, 336);
+  ctx.fillText('TAP TOP / SPACE = JUMP (tap again = DOUBLE JUMP)', W/2, 306);
+  ctx.fillText('TAP & HOLD BOTTOM (or ↓) = SLIDE under traps', W/2, 330);
+  ctx.fillText('◀ ▶ (or A / D) = STEER across the lane', W/2, 354);
   ctx.fillStyle='#f7e9c9'; ctx.font='14px sans-serif';
-  ctx.fillText('GRAB tacos & horchata — chain them for a COMBO!', W/2, 364);
-  ctx.fillText('Watch for the waiter, the rolling cup and the door!', W/2, 386);
+  ctx.fillText('GRAB tacos & horchata — chain them for a COMBO!', W/2, 380);
+  ctx.fillText('Watch for the waiter, the rolling cup and the door!', W/2, 402);
   if(todaySp){ ctx.fillStyle='#f7e9c9'; ctx.font='14px sans-serif';
-    ctx.fillText("TODAY'S SPECIALS: " + todaySp.name, W/2, 414); }
-  if(best>0){ ctx.fillStyle=COLORS.gold; ctx.font='bold 18px sans-serif'; ctx.fillText('BEST: '+best, W/2, 442); }
+    ctx.fillText("TODAY'S SPECIALS: " + todaySp.name, W/2, 428); }
+  if(best>0){ ctx.fillStyle=COLORS.gold; ctx.font='bold 18px sans-serif'; ctx.fillText('BEST: '+best, W/2, 454); }
   ctx.globalAlpha=0.6+0.4*Math.sin(Date.now()/300);
   ctx.fillStyle=COLORS.cream; ctx.font='bold 20px sans-serif';
-  ctx.fillText('TAP TO START', W/2, 484); ctx.globalAlpha=1;
+  ctx.fillText('TAP TO START', W/2, 492); ctx.globalAlpha=1;
 }
 
 function gameOver(){
@@ -638,18 +689,17 @@ function gameOver(){
 function draw(){
   ctx.save();
   if(shake>0.5) ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
-  /* downhill camera: slight pitch + descent bob */
+  /* camera: behind Aden, slight downhill pitch + ride bob */
   if(STATE==='play'){
-    ctx.translate(W/2, H*0.6);
-    ctx.rotate(0.016 + Math.sin(frame/130)*0.005);
-    ctx.translate(0, Math.sin(frame/11)*0.9);
-    ctx.translate(-W/2, -H*0.6);
+    ctx.translate(W/2, H*0.62);
+    ctx.rotate(0.012 + Math.sin(frame/130)*0.004);
+    ctx.translate(0, Math.sin(frame/11)*1.1);
+    ctx.translate(-W/2, -H*0.62);
   }
   bg();
-  /* painter's order by depth: far (small d) first, Aden at d=1, past-camera last */
   var i, di, ds = [];
-  for(i=0;i<pickups.length;i++) if(!pickups[i].got) ds.push({d:depthOf(pickups[i].x+11), pk:pickups[i]});
-  for(i=0;i<obstacles.length;i++) ds.push({d:depthOf(obstacles[i].x + obstacles[i].w/2), ob:obstacles[i]});
+  for(i=0;i<pickups.length;i++) if(!pickups[i].got) ds.push({d:pickups[i].d, pk:pickups[i]});
+  for(i=0;i<obstacles.length;i++) ds.push({d:obstacles[i].d, ob:obstacles[i]});
   ds.sort(function(a,b){ return a.d - b.d; });
   var adenDrawn = false;
   for(di=0; di<ds.length; di++){
