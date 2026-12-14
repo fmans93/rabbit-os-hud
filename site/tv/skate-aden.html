@@ -102,6 +102,7 @@ var GROUND = 588;
 var LANEW = 38;
 var DEPTH = 120;
 var HORIZON_Z = -118;
+var AD = 0.45; /* Aden's world scale — rider reads small in frame like the reference */
 /* lighting: warm restaurant glow */
 scene.add(new THREE.AmbientLight(0xffe0b0, 0.55));
 scene.add(new THREE.HemisphereLight(0xffdca8, 0x2a1a08, 0.5));
@@ -725,16 +726,16 @@ function syncScene(){
   aden.position.set(px, pyW, 0);
   aden.rotation.z = -alv*0.05;
   if(sliding){
-    aden.scale.set(1.2, 0.62, 1.05);
+    aden.scale.set(AD*1.2, AD*0.62, AD*1.05);
   } else {
-    aden.scale.set(1 - squash, 1 + squash, 1);
+    aden.scale.set(AD*(1 - squash), AD*(1 + squash), AD);
   }
   var armSwing = jumping ? -0.7 : (sliding ? 0.5 : Math.sin(frame/6)*0.25);
   aden.userData.arm0.rotation.x = armSwing;
   aden.userData.arm1.rotation.x = -armSwing;
   if(!jumping) aden.position.y += Math.sin(frame/9)*0.12;
   adenShadow.position.set(px, 0.05, 0);
-  adenShadow.scale.setScalar(Math.max(0.55, 1 - air*0.004));
+  adenShadow.scale.setScalar(Math.max(0.55, 1 - air*0.004)*AD);
   adenShadow.material.opacity = Math.max(0.1, 0.3 - air*0.0012);
   var i, o;
   for(i=0;i<obstacles.length;i++){
@@ -763,10 +764,10 @@ function syncScene(){
   if(shake>0.5){ camShakeX = (Math.random()-0.5)*shake*0.1; camShakeY = (Math.random()-0.5)*shake*0.1; }
   camera.position.set(
     px*0.55 + camShakeX,
-    4.3 + pyW*0.55 + Math.sin(frame/11)*0.07 + camShakeY,
-    8.2
+    3.2 + pyW*0.55 + Math.sin(frame/11)*0.07 + camShakeY,
+    7.4
   );
-  camera.lookAt(px*0.35, 2.1 + pyW*0.3, -14);
+  camera.lookAt(px*0.35, 1.5 + pyW*0.3, -14);
   camera.rotation.z += -alv*0.02;
 }
 function loop(){
