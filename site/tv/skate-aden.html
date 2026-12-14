@@ -18,6 +18,7 @@
 var cvs = document.getElementById('c'), ctx = cvs.getContext('2d');
 var W = 480, H = 640, GROUND = 520;
 var HORIZON = 320, VPX = 470; /* vanishing point: far end of the downhill lane (right) */
+var KSPAN = 456; /* logical-x span mapped to depth 0..1: far spawn (x=520) -> d=0.10, at Aden (x=110) -> d=1 */
 var STATE = 'menu';
 var score = 0, best = 0, speed = 5.5, frame = 0, spawnT = 60;
 var obstacles = [], pickups = [], parts = [], pops = [];
@@ -43,7 +44,7 @@ var WEEKLY=[
  {day:"SATURDAY",name:"Mariscos Saturday",items:[
    ["Seafood Fajitas","$18.50"],["Enchiladas Nuevo León","$12"],["Burrito Mississippi","$12"]]},
  {day:"SUNDAY",name:"Família Sunday",items:[
-   ["Enchiladas Supreme","$11"],["Chimichanga","$10"],["Kids Eat Free","with any $12+ entrée"]]}
+   ["Enchiladas Supreme","$11"],["Chimichanga","$10"],["Kids Eat Free","with any $12+ entrée"]]}]
 ];
 var DAYS=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
 var TODAY = DAYS[new Date().getDay()];
@@ -90,15 +91,27 @@ function playerBox(){
 
 function pop(x,y,txt,c){ pops.push({x:x, y:y, txt:txt, life:36, c:c||'#fff'}); }
 
-/* ============ Fake-3D downhill perspective: scale + screen height by distance ============ */
-/* Far (right, where obstacles come from) = small and high up the hill; near the player = full size; past the player = bigger, lower (camera). */
-function persp(x){
-  var t = Math.max(0, Math.min(1, (x - px) / (W - px)));
-  if(x >= px){
-    return { s: 1 - 0.78*Math.pow(t, 1.35), dy: -(GROUND - HORIZON) * 0.88 * Math.pow(t, 1.7), t: t };
+/* ============ REAL pseudo-3D depth projection ============ */
+/* Every object keeps its ORIGINAL logical x (collision untouched). d = depth: 1 at Aden's plane,
+   0.10 at the far spawn. Rendering walks the object from the vanishing point (small, high on the
+   slope) down to the camera plane (full size, at GROUND), then past the camera (bigger, lower). */
+function depthOf(cx){ return 1 - (cx - px)/KSPAN; }
+function proj(cx){
+  var d = depthOf(cx);
+  var dc = Math.max(-0.3, Math.min(1.4, d));
+  var s, fy;
+  if(dc <= 1){
+    s = 0.13 + 0.87*Math.pow(dc, 1.35);
+    fy = HORIZON + (GROUND - HORIZON)*Math.pow(dc, 1.55);
+  } else {
+    s = 1 + 0.85*(dc - 1);
+    fy = GROUND + 90*(dc - 1);
   }
-  var u = Math.min(1, (px - x) / px);
-  return { s: 1 + 0.7*Math.pow(u, 1.25), dy: 60*Math.pow(u, 1.4), t: 0 };
+  if(dc < 0) fy = GROUND + (-dc)*260;
+  var w = Math.pow(Math.max(0, Math.min(1, dc)), 1.2);
+  var sx = VPX + (cx - VPX)*w;
+  var t = Math.max(0, Math.min(1, 1 - dc));
+  return { s:s, fy:fy, sx:sx, d:d, t:t };
 }
 
 function spawnPickupArc(){
@@ -361,9 +374,9 @@ function drawObstacle(o){
   ctx.save();
   var dx = o.x;
   if(o.kind==='door') dx = o.x + Math.sin(o.ph||0)*44;
-  var pf = persp(dx + o.w/2);
-  var feetY = GROUND + pf.dy;
-  ctx.translate(dx + o.w/2, feetY);
+  var pf = proj(dx + o.w/2);
+  var feetY = pf.fy;
+  ctx.translate(pf.sx, feetY);
   ctx.scale(pf.s, pf.s);
   ctx.translate(-(dx + o.w/2), -GROUND);
   shadow(dx+o.w/2, GROUND+6, o.w*0.62, 0.3);
@@ -438,7 +451,7 @@ function drawObstacle(o){
     var topY = feetY - (GROUND - o.y)*pf.s;
     ctx.globalAlpha = pf.t * 0.32;
     ctx.fillStyle = 'rgb(255,210,145)';
-    ctx.fillRect(dx-3, topY-2, o.w+6, (GROUND - o.y + o.h)*pf.s + 6);
+    ctx.fillRect(pf.sx - (o.w*pf.s)/2 - 3, topY-2, o.w*pf.s + 6, (GROUND - o.y + o.h)*pf.s + 6);
     ctx.globalAlpha = 1;
   }
 }
@@ -446,11 +459,12 @@ function drawObstacle(o){
 function drawPickup(p){
   ctx.save();
   var bob = Math.sin(p.t)*3;
-  var pf = persp(p.x+11);
-  var cx = p.x+11, cy = p.y+11+bob+pf.dy;
+  var pf = proj(p.x + 11);
+  var cx = p.x + 11, cy = p.y + 11 + bob;
   var pulse = 0.5+0.3*Math.sin(p.t*2);
-  ctx.translate(cx,cy);
+  ctx.translate(pf.sx, pf.fy - (GROUND - cy)*pf.s);
   ctx.scale(pf.s, pf.s);
+  ctx.translate(-cx, -cy);
   var glow = ctx.createRadialGradient(0,0,2,0,0,20);
   glow.addColorStop(0,'rgba(255,240,150,'+(0.35+pulse*0.3)+')');
   glow.addColorStop(1,'rgba(255,240,150,0)');
@@ -472,12 +486,6 @@ function drawPickup(p){
   ctx.moveTo(12,-12); ctx.lineTo(16,-12); ctx.moveTo(14,-14); ctx.lineTo(14,-10);
   ctx.stroke();
   ctx.restore();
-  /* far pickups haze */
-  if(pf.t > 0.2){
-    ctx.globalAlpha = pf.t*0.3; ctx.fillStyle = 'rgb(255,210,145)';
-    ctx.fillRect(cx-14*pf.s, cy-14*pf.s, 28*pf.s, 28*pf.s);
-    ctx.globalAlpha = 1;
-  }
 }
 
 function drawParts(){
@@ -504,10 +512,15 @@ function drawPops(){
 function drawSpeedStreaks(){
   if(STATE!=='play') return;
   ctx.strokeStyle = 'rgba(255,240,200,0.14)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
-  for(var sI=0;sI<6;sI++){
-    var sx = W + 40 - ((frame*speed*1.7 + sI*93) % (W+160));
-    var sy = 120 + ((sI*73 + frame*7) % 330);
-    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx+30+speed*2, sy+7); ctx.stroke();
+  for(var sI=0;sI<7;sI++){
+    var prog = 1 - ((frame*speed*0.011 + sI*0.16) % 1);
+    if(prog <= 0.02) continue;
+    var ang = -1.9 + sI*0.55; /* rays fanning out of the vanishing point */
+    var r2 = 60 + prog*520;
+    var x1 = VPX - Math.cos(ang)*40, y1 = HORIZON - Math.sin(ang)*40;
+    var x2 = VPX - Math.cos(ang)*r2, y2 = HORIZON - Math.sin(ang)*r2;
+    if(x2 < -40 || x2 > W+40 || y2 > H+40) continue;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
   }
 }
 
@@ -633,11 +646,17 @@ function draw(){
     ctx.translate(-W/2, -H*0.6);
   }
   bg();
-  var i;
-  drawSpeedStreaks();
-  for(i=0;i<pickups.length;i++) drawPickup(pickups[i]);
-  for(i=0;i<obstacles.length;i++) drawObstacle(obstacles[i]);
-  drawAden();
+  /* painter's order by depth: far (small d) first, Aden at d=1, past-camera last */
+  var i, di, ds = [];
+  for(i=0;i<pickups.length;i++) if(!pickups[i].got) ds.push({d:depthOf(pickups[i].x+11), pk:pickups[i]});
+  for(i=0;i<obstacles.length;i++) ds.push({d:depthOf(obstacles[i].x + obstacles[i].w/2), ob:obstacles[i]});
+  ds.sort(function(a,b){ return a.d - b.d; });
+  var adenDrawn = false;
+  for(di=0; di<ds.length; di++){
+    if(!adenDrawn && ds[di].d >= 1){ drawAden(); adenDrawn = true; }
+    if(ds[di].pk) drawPickup(ds[di].pk); else drawObstacle(ds[di].ob);
+  }
+  if(!adenDrawn) drawAden();
   drawParts();
   lighting();
   drawPops();
