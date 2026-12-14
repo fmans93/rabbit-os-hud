@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SKATE CAMPEÓN — ADEN</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#1a120a;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+  canvas{width:min(100vw, calc(100vh * 0.75));display:block;}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="480" height="640"></canvas></div>
+<script>
+(function(){
+"use strict";
+var cvs = document.getElementById('c'), ctx = cvs.getContext('2d');
+var W = 480, H = 640, GROUND = 520;
+var STATE = 'menu';
+var score = 0, best = 0, speed = 5.5, frame = 0, spawnT = 60;
+var obstacles = [];
+try { best = parseInt(localStorage.getItem('skateAdenBest')||'0',10)||0; } catch(e){}
+
+var px = 90, py = GROUND, vy = 0, jumping = false;
+var GRAV = 0.55, JUMP_V = -11.5;
+var bgX = 0;
+
+var COLORS = {gold:'#f2b632', greenD:'#1f5636', red:'#c0392b', cream:'#f7e9c9', wall:'#e9d5a3', wallT:'#d9c086'};
+
+function reset(){
+  score = 0; speed = 5.5; frame = 0; spawnT = 60;
+  obstacles = []; py = GROUND; vy = 0; jumping = false; bgX = 0;
+}
+
+function jump(){
+  if(STATE==='menu'){ STATE='play'; reset(); return; }
+  if(STATE==='over'){ STATE='play'; reset(); return; }
+  if(!jumping){ vy = JUMP_V; jumping = true; }
+}
+
+window.addEventListener('keydown', function(e){ if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump();} });
+document.addEventListener('pointerdown', function(e){ jump(); });
+
+function hit(a,b){ return a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y; }
+function playerBox(){ return {x:px-14, y:py-58, w:28, h:58}; }
+
+function spawn(){
+  var r = Math.random();
+  var t = (frame < 900) ? ((r<0.5)?0:1) : Math.floor(r*4);
+  if(t===0) obstacles.push({x:W+40, y:GROUND-30, w:30, h:30, kind:'chili'});
+  else if(t===1) obstacles.push({x:W+40, y:GROUND-34, w:44, h:34, kind:'cup'});
+  else if(t===2) obstacles.push({x:W+40, y:GROUND-46, w:52, h:46, kind:'table'});
+  else obstacles.push({x:W+40, y:GROUND-52, w:36, h:52, kind:'chair'});
+}
+
+function update(){
+  frame++;
+  if(STATE!=='play') return;
+  speed = Math.min(5.5 + frame/900, 13);
+  bgX -= speed*0.4;
+  score = Math.floor(frame/6);
+  for(var i=0;i<obstacles.length;i++) obstacles[i].x -= speed;
+  if(obstacles.length && obstacles[0].x < -80) obstacles.shift();
+  spawnT -= 1;
+  if(spawnT<=0){ spawn(); spawnT = 50 + Math.random()*45 - Math.min(frame/6000,20); }
+  if(jumping){ py += vy; vy += GRAV; if(py>=GROUND){ py=GROUND; vy=0; jumping=false; } }
+  var pbox = playerBox();
+  for(var j=0;j<obstacles.length;j++){
+    if(hit(pbox, obstacles[j])){
+      STATE='over';
+      if(score>best){ best=score; try{localStorage.setItem('skateAdenBest',String(best));}catch(e){} }
+    }
+  }
+}
+
+function drawPapel(y){
+  var colors = ['#c0392b','#2e7d4f','#f2b632','#e77f24','#a34fa0'];
+  for(var i=0;i<12;i++){
+    var x = (i*48) + (((bgX*0.9)%48)+48)%48 - 24;
+    ctx.fillStyle = colors[i%5];
+    ctx.beginPath();
+    ctx.moveTo(x,y); ctx.lineTo(x+44,y); ctx.lineTo(x+44,y+16);
+    ctx.lineTo(x+30,y+26); ctx.lineTo(x+22,y+16); ctx.lineTo(x+16,y+26);
+    ctx.lineTo(x+10,y+16); ctx.lineTo(x,y+16);
+    ctx.closePath(); ctx.fill();
+    ctx.globalAlpha=0.35; ctx.fillStyle='#fff'; ctx.fillRect(x+16,y+6,12,6); ctx.globalAlpha=1;
+  }
+}
+
+function bg(){
+  ctx.fillStyle = COLORS.wall; ctx.fillRect(0,0,W,GROUND);
+  for(var ry=0; ry<GROUND; ry+=40){
+    var off = (ry/40)%2 ? 20 : 0;
+    for(var cx=-40; cx<W; cx+=40){
+      var x = (((cx+off+(bgX*0.25))%(W+80))+W+80)%(W+80)-40;
+      ctx.fillStyle = COLORS.wallT; ctx.fillRect(x,ry,38,38);
+      ctx.strokeStyle='rgba(120,90,40,0.25)'; ctx.strokeRect(x,ry,38,38);
+    }
+  }
+  ctx.fillStyle = COLORS.greenD; ctx.fillRect(0,60,W,70);
+  ctx.fillStyle = COLORS.gold; ctx.font = 'bold 20px serif'; ctx.textAlign='left';
+  ctx.fillText('★ LA CAMPANA ★', 90 + (((bgX*0.5)%420)+420)%420, 105);
+  ctx.font='16px sans-serif';
+  ctx.fillText('TACOS, BIRRIA, HORCHATA', 100 + (((bgX*0.6)%460)+460)%460, 122);
+  drawPapel(150);
+  ctx.fillStyle = '#8a5a2b'; ctx.fillRect(0,GROUND,W,H-GROUND);
+  ctx.fillStyle = '#7a4c22';
+  for(var fx=-60;fx<W+60;fx+=60){
+    var fx2 = (((fx+(bgX%60))+W+60)%(W+60))-60;
+    ctx.fillRect(fx2,GROUND+10,46,6); ctx.fillRect(fx2,GROUND+60,46,6);
+  }
+}
+
+function drawObstacle(o){
+  ctx.save();
+  if(o.kind==='chili'){
+    ctx.fillStyle=COLORS.red; ctx.beginPath(); ctx.ellipse(o.x+o.w/2,o.y+o.h/2,10,16,0.5,0,7); ctx.fill();
+    ctx.fillStyle='#2e7d4f'; ctx.fillRect(o.x+o.w/2-2,o.y-4,4,10);
+  } else if(o.kind==='cup'){
+    ctx.fillStyle='#f7e9c9'; ctx.fillRect(o.x+6,o.y,26,o.h);
+    ctx.fillStyle='#e77f24'; ctx.fillRect(o.x+6,o.y+o.h-12,26,12);
+    ctx.fillStyle='#fff'; ctx.fillRect(o.x+10,o.y+4,6,14);
+    ctx.strokeStyle='#999'; ctx.beginPath(); ctx.moveTo(o.x+28,o.y-4); ctx.lineTo(o.x+34,o.y-14); ctx.stroke();
+  } else if(o.kind==='table'){
+    ctx.fillStyle='#8a5a2b'; ctx.fillRect(o.x,o.y+8,o.w,8);
+    ctx.fillStyle='#5b3a1e'; ctx.fillRect(o.x+4,o.y+16,6,o.h-16); ctx.fillRect(o.x+o.w-10,o.y+16,6,o.h-16);
+    ctx.fillStyle=COLORS.red; ctx.beginPath(); ctx.arc(o.x+o.w/2,o.y+4,6,0,7); ctx.fill();
+  } else if(o.kind==='chair'){
+    ctx.fillStyle='#5b3a1e'; ctx.fillRect(o.x+4,o.y,10,o.h);
+    ctx.fillRect(o.x,o.y+o.h-10,o.w,10);
+  }
+  ctx.restore();
+}
+
+function drawAden(){
+  ctx.save();
+  var cxp = px, feet = py;
+  ctx.fillStyle='#c8892b'; ctx.fillRect(cxp-22,feet-4,44,5);
+  ctx.fillStyle='#333';
+  ctx.beginPath(); ctx.arc(cxp-14,feet+2,4,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(cxp+14,feet+2,4,0,7); ctx.fill();
+  var lean = jumping ? -0.12 : Math.sin(frame/8)*0.04;
+  ctx.translate(cxp, feet-6); ctx.rotate(lean);
+  var bodyY = -34;
+  ctx.strokeStyle='#274156'; ctx.lineWidth=5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(-4,bodyY+14); ctx.lineTo(-8,0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(6,bodyY+14); ctx.lineTo(9,1); ctx.stroke();
+  ctx.fillStyle='#2e7d4f'; ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(-10,bodyY,20,20,6); else ctx.rect(-10,bodyY,20,20);
+  ctx.fill();
+  ctx.strokeStyle='#f0c27a'; ctx.lineWidth=4;
+  var arm = jumping ? -2.2 : Math.sin(frame/6)*0.5;
+  ctx.save(); ctx.translate(-8,bodyY+4); ctx.rotate(arm-0.4); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-12,8); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(8,bodyY+4); ctx.rotate(-arm+0.4); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(12,8); ctx.stroke(); ctx.restore();
+  ctx.fillStyle='#f0c27a'; ctx.beginPath(); ctx.arc(0,bodyY-9,9,0,7); ctx.fill();
+  ctx.fillStyle=COLORS.red; ctx.beginPath(); ctx.arc(0,bodyY-11,9,Math.PI,0); ctx.fill();
+  ctx.fillRect(2,bodyY-12,14,4);
+  ctx.fillStyle='#222';
+  ctx.beginPath(); ctx.arc(-3,bodyY-8,1.4,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(3,bodyY-8,1.4,0,7); ctx.fill();
+  ctx.strokeStyle='#222'; ctx.beginPath(); ctx.arc(0,bodyY-5,3,0.2,Math.PI-0.2); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle=COLORS.gold; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('ADEN', px, py-66);
+}
+
+function hud(){
+  ctx.fillStyle=COLORS.gold; ctx.font='bold 22px sans-serif'; ctx.textAlign='left';
+  ctx.fillText('SCORE '+score, 14, 32);
+  ctx.fillStyle='#fff'; ctx.font='14px sans-serif'; ctx.textAlign='right';
+  ctx.fillText('BEST '+best, W-14, 32);
+  if(STATE==='play' && frame<120){
+    ctx.fillStyle='rgba(255,255,255,0.85)'; ctx.textAlign='center'; ctx.font='16px sans-serif';
+    ctx.fillText('TAP / SPACE = JUMP', W/2, 200);
+  }
+}
+
+function overlay(alpha){ ctx.fillStyle='rgba(26,18,10,'+alpha+')'; ctx.fillRect(0,0,W,H); ctx.textAlign='center'; }
+
+function menu(){
+  overlay(0.55);
+  ctx.fillStyle=COLORS.gold; ctx.font='bold 44px serif';
+  ctx.fillText('SKATE CAMPEÓN', W/2, 210);
+  ctx.fillStyle=COLORS.cream; ctx.font='bold 30px sans-serif';
+  ctx.fillText('ADEN', W/2, 252);
+  ctx.fillStyle=COLORS.gold; ctx.font='20px sans-serif';
+  ctx.fillText('LA CAMPANA: TACOS AND BOARD TRICKS', W/2, 290);
+  ctx.fillStyle='#fff'; ctx.font='16px sans-serif';
+  ctx.fillText('Tap / Space = Jump', W/2, 340);
+  ctx.fillText('Dodge tables, salsas and horchata cups!', W/2, 366);
+  if(best>0){ ctx.fillStyle=COLORS.gold; ctx.font='bold 18px sans-serif'; ctx.fillText('BEST: '+best, W/2, 400); }
+  ctx.globalAlpha=0.6+0.4*Math.sin(Date.now()/300);
+  ctx.fillStyle=COLORS.cream; ctx.font='bold 20px sans-serif';
+  ctx.fillText('TAP TO START', W/2, 450); ctx.globalAlpha=1;
+}
+
+function gameOver(){
+  overlay(0.6);
+  ctx.fillStyle='#e74c3c'; ctx.font='bold 40px serif';
+  ctx.fillText('CAYO!', W/2, 240);
+  ctx.fillStyle=COLORS.cream; ctx.font='bold 24px sans-serif';
+  ctx.fillText('Score: '+score, W/2, 290);
+  if(score>=best && best>0 && score>0){ ctx.fillStyle=COLORS.gold; ctx.font='18px sans-serif'; ctx.fillText('NEW BEST!', W/2, 322); }
+  ctx.fillStyle='#fff'; ctx.font='16px sans-serif'; ctx.fillText('Best: '+best, W/2, 350);
+  ctx.globalAlpha=0.6+0.4*Math.sin(Date.now()/300);
+  ctx.font='bold 20px sans-serif'; ctx.fillStyle=COLORS.gold;
+  ctx.fillText('TAP TO RETRY', W/2, 410); ctx.globalAlpha=1;
+}
+
+function draw(){
+  bg();
+  for(var i=0;i<obstacles.length;i++) drawObstacle(obstacles[i]);
+  drawAden();
+  hud();
+  if(STATE==='menu') menu();
+  if(STATE==='over') gameOver();
+}
+
+function loop(){
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+})();
+</script>
+</body>
+</html>
