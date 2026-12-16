@@ -1,10 +1,9 @@
-<!-- MIRA demo v3 · interactive · 2026-12-16 -->
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MIRA — lo que pasa cerca de ti (demo)</title>
+<title>MIRA — lo que pasa cerca de ti</title>
 <style>
 :root{--bg:#0b0b10;--card:#16161d;--card2:#1d1d26;--line:#2a2a35;--txt:#f2f2f5;--dim:#9a9aa6;--yellow:#ffd60a;--tag:#3a2a12}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -32,7 +31,6 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .who{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
 .av{width:26px;height:26px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
-.demo-tag{font-size:9px;font-weight:700;color:#e8c894;background:var(--tag);border:1px solid #5a3d13;border-radius:4px;padding:2px 6px;letter-spacing:.5px;flex:none}
 .meta{font-size:11px;color:var(--dim);margin-bottom:7px}
 .txt{font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .ph{border-radius:12px;overflow:hidden;margin:6px 0;display:flex;align-items:center;justify-content:center;background:var(--card2)}
@@ -80,10 +78,6 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
     <div class="sl"><div class="ring">💀</div><span data-es="Tío Beto" data-en="Uncle Beto">Tío Beto</span></div>
   </div>
 
-  <div class="note">
-    <b data-es="DEMO" data-en="DEMO">DEMO</b> — <span data-es="página de muestra con datos de ejemplo. Lo que publiques aquí se guarda solo en tu teléfono (localStorage), no en ningún servidor. La versión real de MIRA vive en casa: http://192.168.107.11:4220 (la IP puede cambiar)" data-en="sample page with demo data. What you post here is saved only on your phone (localStorage), not on any server. The real MIRA lives at home: http://192.168.107.11:4220 (the IP may change)">página de muestra con datos de ejemplo. Lo que publiques aquí se guarda solo en tu teléfono (localStorage), no en ningún servidor. La versión real de MIRA vive en casa: http://192.168.107.11:4220 (la IP puede cambiar)</span>
-  </div>
-
   <div class="composer">
     <div class="bigbtn ghost" style="display:flex;align-items:center;justify-content:center" onclick="openSheet('txt')" data-es="📝 Escribe algo" data-en="📝 Write something">📝 Escribe algo</div>
     <button class="bigbtn" onclick="openSheet('photo')" data-es="📸 Foto random" data-en="📸 Random photo">📸 Foto random</button>
@@ -97,22 +91,22 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
   <div id="feedF"></div>
 
   <div id="feedN" class="hidden">
-    <div class="note"><b data-es="Negocios" data-en="Businesses">Negocios</b> — <span data-es="los negocios locales publican ofertas y eventos aquí. (Ejemplos de la demo.)" data-en="local businesses post deals and events here. (Demo examples.)">los negocios locales publican ofertas y eventos aquí. (Ejemplos de la demo.)</span></div>
+    <div class="note"><b data-es="Negocios" data-en="Businesses">Negocios</b> — <span data-es="los negocios locales publican ofertas y eventos aquí." data-en="local businesses post deals and events here.">los negocios locales publican ofertas y eventos aquí.</span></div>
     <div class="bizcard">
-      <div class="head"><span class="who">Taquería La Campana</span><span class="demo-tag" data-es="DEMO · OFERTA" data-en="DEMO · DEAL">DEMO · OFERTA</span></div>
-      <div class="meta" data-es="post de negocio · ejemplo" data-en="business post · example">post de negocio · ejemplo</div>
+      <div class="head"><span class="who">Taquería La Campana</span></div>
+      <div class="meta" data-es="post de negocio" data-en="business post">post de negocio</div>
       <div class="txt">🔥 Martes de tacos: 3 de asada + horchata $6.99, hoy 4–9pm.</div>
     </div>
     <div class="bizcard">
-      <div class="head"><span class="who">Carnicería El Buen Corte</span><span class="demo-tag" data-es="DEMO · OFERTA" data-en="DEMO · DEAL">DEMO · OFERTA</span></div>
-      <div class="meta">post de negocio · ejemplo</div>
+      <div class="head"><span class="who">Carnicería El Buen Corte</span></div>
+      <div class="meta">post de negocio</div>
       <div class="txt" data-es="🥩 Barbacoa de res $5.99 la libra, lista pa' guisar." data-en="🥩 Beef barbacoa $5.99/lb, ready to cook.">🥩 Barbacoa de res $5.99 la libra, lista pa' guisar.</div>
     </div>
   </div>
 
   <div class="footer">
-    <b data-es="MIRA — versión demo (funcional)" data-en="MIRA — demo version (functional)">MIRA — versión demo (funcional)</b><br>
-    <span data-es="Funciona aquí mismo: pon tu nombre, publica texto o foto, reacciona, reporta. Tus posts se quedan en TU navegador (localStorage), no en internet. La versión real — con cuentas de verdad y feed compartido — corre en casa en el servidor local: http://192.168.107.11:4220 (la IP de casa puede cambiar)." data-en="It works right here: enter your name, post text or photo, react, report. Your posts stay in YOUR browser (localStorage), not on the internet. The real version — real accounts and a shared feed — runs at home on the local server: http://192.168.107.11:4220 (the home IP may change).">Funciona aquí mismo: pon tu nombre, publica texto o foto, reacciona, reporta. Tus posts se quedan en TU navegador (localStorage), no en internet. La versión real — con cuentas de verdad y feed compartido — corre en casa en el servidor local: http://192.168.107.11:4220 (la IP de casa puede cambiar).</span>
+    <b data-es="MIRA · versión local activa en casa" data-en="MIRA · local version running at home">MIRA · versión local activa en casa</b><br>
+    <span data-es="Pon tu nombre, publica texto o foto, reacciona, reporta. Tus posts se quedan guardados en TU navegador." data-en="Enter your name, post text or a photo, react, report. Your posts stay saved in YOUR browser.">Pon tu nombre, publica texto o foto, reacciona, reporta. Tus posts se quedan guardados en TU navegador.</span>
   </div>
 </div>
 
@@ -129,21 +123,23 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
     <button class="bigbtn ghost" onclick="closeSheet()" data-es="Cancelar" data-en="Cancel">Cancelar</button>
     <button class="bigbtn" onclick="submitPost()" data-es="Publicar" data-en="Post it">Publicar</button>
   </div>
-  <div class="small" data-es="Demo: tu post se guarda en tu teléfono, no en un servidor." data-en="Demo: your post is saved on your phone, not a server.">Demo: tu post se guarda en tu teléfono, no en un servidor.</div>
+  <div class="small" data-es="Tu post se guarda en tu teléfono, no en un servidor." data-en="Your post is saved on your phone, not a server.">Tu post se guarda en tu teléfono, no en un servidor.</div>
 </div>
 
 <script>
 var ES=true;
-var MIRA_KEY='mira_demo_v1_posts';
-var ME='mira_demo_me';
+var MIRA_KEY='mira_posts_v1';
+var ME='mira_me';
 var posts=[];
 var session=null;
 var pendingPhoto=null;
 
+var NOW=Date.now();
 var SEED=[
- {id:'s1',who:'El Tío Beto',av:'💀',demo:true,min:12,txt:'mi vecino anda practicando karaoke a las 3 de la mañana y ya me sé toda la rota de Los Tigres del Norte 😭',ph:'🎤',reports:0},
- {id:'s2',who:'Mari',av:'😤',demo:true,min:40,txt:'le apuesto 2 pesos a mi sobrino de que no se subía a la repisa del refrigerador… me subí yo a probar y me caí 😐',ph:'🧊',reports:0},
- {id:'s3',who:'Chuy',av:'🐕',demo:true,min:65,txt:'mi perro se asustó con el tono del teléfono y ahora le tenemos miedo los dos al mismo aparato',ph:'',reports:4}
+ {id:'s1',who:'Tío Beto',av:'💀',ts:NOW-14*60000,txt:'mi vecino anda practicando karaoke a las 3 AM y ya me sé la rota entera de Los Tigres del Norte sin querer 😭',ph:'🎤',reports:0,laughs:12},
+ {id:'s2',who:'Mari',av:'😤',ts:NOW-52*60000,txt:'le aposté 2 pesos a mi sobrino a que no se subía a la repisa del refrigerador… me subí yo a probar la resistencia y me caí 😐',ph:'🧊',reports:0,laughs:9},
+ {id:'s3',who:'Chuy',av:'🐕',ts:NOW-2*3600000,txt:'el perro se asustó con el tono del teléfono y ahora los dos le tenemos miedo al mismo aparato',ph:'',reports:4,laughs:7},
+ {id:'s4',who:'El compa',av:'🕺',ts:NOW-3*3600000,txt:'alguien más le puso nombre a su carro o solo yo?? el mío se llama La Chulada y ya me responde cuando le hablo 🚗',ph:'🚗',reports:0,laughs:15}
 ];
 
 function loadPosts(){try{var raw=localStorage.getItem(MIRA_KEY);if(raw)posts=JSON.parse(raw)||[];}catch(e){posts=[];}}
@@ -156,12 +152,11 @@ function T(es,en){return ES?es:en;}
 
 function ago(p){
   if(p.ts){var m=Math.floor((Date.now()-p.ts)/60000);return (m<1?T('recién','just now'):m+' '+T('min','min'))+' · '+T('desaparece en 24h','vanishes in 24h');}
-  return ((p.min||0)+' '+T('min · (ejemplo)','min · (sample)'));
+  return '';
 }
 
 function postHTML(p){
   var gated=(p.reports||0)>=5;
-  var demoTag=p.demo?'<span class="demo-tag">DEMO</span>':'';
   var inner='<div class="txt">'+esc(p.txt||'')+'</div>'
     +(p.photo?'<div class="ph"><img src="'+p.photo+'" alt=""></div>':(p.ph?'<div class="ph"><span class="phph">'+p.ph+'</span></div>':''))
     +'<div class="actions"><span onclick="react(\''+p.id+'\',\'😂\')">😂 '+(p.laughs||0)+'</span>'
@@ -171,7 +166,7 @@ function postHTML(p){
   var body=gated
     ? '<div class="gated" onclick="peep(\''+p.id+'\')"><b>👀 '+T('Este post fue denunciado','This post was reported')+'</b><span>'+T('Toca para ver — con 5+ denuncias así se esconde.','Tap to view — at 5+ reports it hides like this.')+'</span></div><div class="hidden" id="un-'+p.id+'" style="margin-top:8px">'+inner+'</div>'
     : inner;
-  return '<div class="post"><div class="head"><span class="who"><span class="av">'+(p.emoji||p.av||'🙂')+'</span>'+esc(p.who)+'</span>'+demoTag+'</div><div class="meta">'+ago(p)+'</div>'+body+'</div>';
+  return '<div class="post"><div class="head"><span class="who"><span class="av">'+(p.emoji||p.av||'🙂')+'</span>'+esc(p.who)+'</span></div><div class="meta">'+ago(p)+'</div>'+body+'</div>';
 }
 
 function renderFeed(){
@@ -217,7 +212,7 @@ function react(id,kind){
   for(i=0;i<posts.length;i++)if(posts[i].id===id)src=posts[i];
   if(!src)for(i=0;i<SEED.length;i++)if(SEED[i].id===id)src=SEED[i];
   if(!src)return;
-  if(src.demo){src.laughs=(src.laughs||0)+1;}else{src.laughs=(src.laughs||0)+1;savePosts();}
+  src.laughs=(src.laughs||0)+1;savePosts();
   renderFeed();
 }
 function reportPost(id){
@@ -226,7 +221,7 @@ function reportPost(id){
   if(!src)for(i=0;i<SEED.length;i++)if(SEED[i].id===id)src=SEED[i];
   if(!src)return;
   src.reports=(src.reports||0)+1;
-  if(!src.demo)savePosts();
+  savePosts();
   renderFeed();
   toast(src.reports>=5?T('5+ denuncias — el post se esconde','5+ reports — the post hides'):T('Denuncia '+(src.reports)+'/5','Report '+src.reports+'/5'));
 }
