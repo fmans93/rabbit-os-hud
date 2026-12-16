@@ -1,8 +1,267 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=/rabbit-os-hud/site/mira/">
-<link rel="canonical" href="https://fmans93.github.io/rabbit-os-hud/site/mira/">
-<title>MIRA — demo</title></head>
-<body style="background:#0b0b10;color:#f2f2f5;font-family:sans-serif;text-align:center;padding-top:40vh">
-<p>MIRA demo… <a href="/rabbit-os-hud/site/mira/" style="color:#ffd60a">ábrelo aquí</a></p>
-</body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIRA — lo que pasa cerca de ti</title>
+<style>
+:root{--bg:#0b0b10;--card:#16161d;--card2:#1d1d26;--line:#2a2a35;--txt:#f2f2f5;--dim:#9a9aa6;--yellow:#ffd60a;--tag:#3a2a12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+.wrap{max-width:470px;margin:0 auto;padding:14px 12px 90px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.logo{display:flex;align-items:center;gap:7px;font-weight:800;letter-spacing:4px;font-size:21px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+.roundbtn{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.sl{flex:0 0 auto;text-align:center;font-size:10px;color:var(--dim);width:58px;cursor:pointer}
+.sl .ring{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid var(--yellow);background:var(--card2)}
+.sl.mine .ring{border-style:dashed;border-color:var(--dim)}
+.note{background:var(--tag);border:1px solid #5a3d13;color:#ffb35c;font-size:11px;border-radius:10px;padding:7px 10px;margin:8px 0 12px;line-height:1.55}
+.note b{color:#ffd9ab}
+.composer{display:flex;gap:8px;margin-bottom:12px}
+.bigbtn{flex:1;background:var(--yellow);color:#111;font-weight:800;font-size:14px;border:none;border-radius:14px;padding:13px;cursor:pointer}
+.bigbtn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:600}
+.pillnav{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+.pill{font-size:13px;font-weight:700;border-radius:18px;padding:7px 16px;cursor:pointer;background:var(--card);border:1px solid var(--line);color:var(--dim)}
+.pill.on{background:var(--yellow);color:#111;border-color:var(--yellow)}
+.pill.mini{font-size:11px;padding:5px 11px;margin-left:auto}
+.post{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:11px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.who{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.av{width:26px;height:26px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.meta{font-size:11px;color:var(--dim);margin-bottom:7px}
+.txt{font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.ph{border-radius:12px;overflow:hidden;margin:6px 0;display:flex;align-items:center;justify-content:center;background:var(--card2)}
+.ph img{max-width:100%;display:block}
+.ph .phph{font-size:40px;padding:34px}
+.emojirow{display:flex;gap:14px;font-size:14px;margin-top:8px;color:var(--dim)}
+.emojirow span{cursor:pointer;user-select:none}
+.actions{display:flex;gap:16px;margin-top:8px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+.report{cursor:pointer;color:#b06a5a}
+.gated{background:var(--card2);border:1px dashed #6a4a2a;border-radius:12px;padding:16px 12px;text-align:center;color:var(--dim);font-size:12px;cursor:pointer;line-height:1.6}
+.gated b{color:var(--yellow);display:block;font-size:14px;margin-bottom:3px}
+.hidden{display:none}
+.footer{margin-top:22px;font-size:11px;color:var(--dim);line-height:1.8;border-top:1px solid var(--line);padding-top:12px}
+.footer b{color:var(--txt)}
+.bizcard{background:var(--card);border:1px solid #5a3d13;border-radius:14px;padding:12px;margin-bottom:10px}
+.bizcard .who{color:#ffb35c}
+.fab{position:fixed;right:16px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--yellow);color:#111;font-size:26px;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5);z-index:9}
+.sheet{position:fixed;inset:auto 0 0 0;max-width:470px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-bottom:none;border-radius:18px 18px 0 0;padding:16px;z-index:20}
+.sheet h3{font-size:15px;margin-bottom:10px}
+.sheet input,textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font-size:14px;margin-bottom:9px;font-family:inherit;outline:none}
+.sheet textarea{min-height:70px;resize:vertical}
+.sheet .row{display:flex;gap:8px}
+.sheet .small{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:15}
+.me-chip{font-size:11px;color:var(--yellow);font-weight:700}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;background:var(--yellow);color:#111;font-weight:700;font-size:13px;border-radius:20px;padding:9px 18px;z-index:30}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span class="dot"></span>MIRA</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="me-chip hidden" id="meChip"></span>
+      <button class="roundbtn" id="langBtn" onclick="toggleLang()">EN</button>
+    </div>
+  </header>
+  <div style="font-size:12px;color:var(--dim)" data-es="lo que pasa cerca de ti · posts random que desaparecen" data-en="what's happening near you · random posts that vanish">lo que pasa cerca de ti · posts random que desaparecen</div>
+
+  <div class="strip">
+    <div class="sl mine" id="meSl"><div class="ring" id="meRing">📷</div><span id="meLabel" data-es="tu foto" data-en="your snap">tu foto</span></div>
+    <div class="sl"><div class="ring">🌮</div><span>Chuy</span></div>
+    <div class="sl"><div class="ring">😤</div><span>Mari</span></div>
+    <div class="sl"><div class="ring">🕺</div><span data-es="El compa" data-en="The buddy">El compa</span></div>
+    <div class="sl"><div class="ring">💀</div><span data-es="Tío Beto" data-en="Uncle Beto">Tío Beto</span></div>
+  </div>
+
+  <div class="composer">
+    <div class="bigbtn ghost" style="display:flex;align-items:center;justify-content:center" onclick="openSheet('txt')" data-es="📝 Escribe algo" data-en="📝 Write something">📝 Escribe algo</div>
+    <button class="bigbtn" onclick="openSheet('photo')" data-es="📸 Foto random" data-en="📸 Random photo">📸 Foto random</button>
+  </div>
+
+  <div class="pillnav">
+    <span class="pill on" id="tabF" onclick="setTab('f')" data-es="🔥 Divertido" data-en="🔥 Fun">🔥 Divertido</span>
+    <span class="pill mini" id="tabN" onclick="setTab('n')" data-es="🛍 Negocios" data-en="🛍 Businesses">🛍 Negocios</span>
+  </div>
+
+  <div id="feedF"></div>
+
+  <div id="feedN" class="hidden">
+    <div class="note"><b data-es="Negocios" data-en="Businesses">Negocios</b> — <span data-es="los negocios locales publican ofertas y eventos aquí." data-en="local businesses post deals and events here.">los negocios locales publican ofertas y eventos aquí.</span></div>
+    <div class="bizcard">
+      <div class="head"><span class="who">Taquería La Campana</span></div>
+      <div class="meta" data-es="post de negocio" data-en="business post">post de negocio</div>
+      <div class="txt">🔥 Martes de tacos: 3 de asada + horchata $6.99, hoy 4–9pm.</div>
+    </div>
+    <div class="bizcard">
+      <div class="head"><span class="who">Carnicería El Buen Corte</span></div>
+      <div class="meta">post de negocio</div>
+      <div class="txt" data-es="🥩 Barbacoa de res $5.99 la libra, lista pa' guisar." data-en="🥩 Beef barbacoa $5.99/lb, ready to cook.">🥩 Barbacoa de res $5.99 la libra, lista pa' guisar.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <b data-es="MIRA · versión local activa en casa" data-en="MIRA · local version running at home">MIRA · versión local activa en casa</b><br>
+    <span data-es="Pon tu nombre, publica texto o foto, reacciona, reporta. Tus posts se quedan guardados en TU navegador." data-en="Enter your name, post text or a photo, react, report. Your posts stay saved in YOUR browser.">Pon tu nombre, publica texto o foto, reacciona, reporta. Tus posts se quedan guardados en TU navegador.</span>
+  </div>
+</div>
+
+<button class="fab" onclick="openSheet('txt')">＋</button>
+
+<div class="overlay hidden" id="overlay" onclick="closeSheet()"></div>
+<div class="sheet hidden" id="sheet">
+  <h3 id="sheetTitle">Post</h3>
+  <input id="inWho" placeholder="Tu nombre" maxlength="24">
+  <textarea id="inTxt" placeholder="¿Qué anda pasando? 😂" maxlength="280"></textarea>
+  <div id="photoPreview" class="ph hidden"><img id="phImg" alt=""></div>
+  <input type="file" id="inFile" accept="image/*" class="hidden" onchange="pickFile(this)">
+  <div class="row">
+    <button class="bigbtn ghost" onclick="closeSheet()" data-es="Cancelar" data-en="Cancel">Cancelar</button>
+    <button class="bigbtn" onclick="submitPost()" data-es="Publicar" data-en="Post it">Publicar</button>
+  </div>
+  <div class="small" data-es="Tu post se guarda en tu teléfono, no en un servidor." data-en="Your post is saved on your phone, not a server.">Tu post se guarda en tu teléfono, no en un servidor.</div>
+</div>
+
+<script>
+var ES=true;
+var MIRA_KEY='mira_posts_v1';
+var ME='mira_me';
+var posts=[];
+var session=null;
+var pendingPhoto=null;
+
+var NOW=Date.now();
+var SEED=[
+ {id:'s1',who:'Tío Beto',av:'💀',ts:NOW-14*60000,txt:'mi vecino anda practicando karaoke a las 3 AM y ya me sé la rota entera de Los Tigres del Norte sin querer 😭',ph:'🎤',reports:0,laughs:12},
+ {id:'s2',who:'Mari',av:'😤',ts:NOW-52*60000,txt:'le aposté 2 pesos a mi sobrino a que no se subía a la repisa del refrigerador… me subí yo a probar la resistencia y me caí 😐',ph:'🧊',reports:0,laughs:9},
+ {id:'s3',who:'Chuy',av:'🐕',ts:NOW-2*3600000,txt:'el perro se asustó con el tono del teléfono y ahora los dos le tenemos miedo al mismo aparato',ph:'',reports:4,laughs:7},
+ {id:'s4',who:'El compa',av:'🕺',ts:NOW-3*3600000,txt:'alguien más le puso nombre a su carro o solo yo?? el mío se llama La Chulada y ya me responde cuando le hablo 🚗',ph:'🚗',reports:0,laughs:15}
+];
+
+function loadPosts(){try{var raw=localStorage.getItem(MIRA_KEY);if(raw)posts=JSON.parse(raw)||[];}catch(e){posts=[];}}
+function savePosts(){try{localStorage.setItem(MIRA_KEY,JSON.stringify(posts));}catch(e){}}
+function loadMe(){try{session=localStorage.getItem(ME)||null;}catch(e){session=null;}}
+function saveMe(){try{session?localStorage.setItem(ME,session):localStorage.removeItem(ME);}catch(e){}}
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function T(es,en){return ES?es:en;}
+
+function ago(p){
+  if(p.ts){var m=Math.floor((Date.now()-p.ts)/60000);return (m<1?T('recién','just now'):m+' '+T('min','min'))+' · '+T('desaparece en 24h','vanishes in 24h');}
+  return '';
+}
+
+function postHTML(p){
+  var gated=(p.reports||0)>=5;
+  var inner='<div class="txt">'+esc(p.txt||'')+'</div>'
+    +(p.photo?'<div class="ph"><img src="'+p.photo+'" alt=""></div>':(p.ph?'<div class="ph"><span class="phph">'+p.ph+'</span></div>':''))
+    +'<div class="actions"><span onclick="react(\''+p.id+'\',\'😂\')">😂 '+(p.laughs||0)+'</span>'
+    +'<span onclick="reportPost(\''+p.id+'\')" class="report">🚩 '+T('Denunciar','Report')+'</span>'
+    +(session&&p.by===session?'<span class="report" onclick="delPost(\''+p.id+'\')">🗑 '+T('Borrar','Delete')+'</span>':'')
+    +'</div>';
+  var body=gated
+    ? '<div class="gated" onclick="peep(\''+p.id+'\')"><b>👀 '+T('Este post fue denunciado','This post was reported')+'</b><span>'+T('Toca para ver — con 5+ denuncias así se esconde.','Tap to view — at 5+ reports it hides like this.')+'</span></div><div class="hidden" id="un-'+p.id+'" style="margin-top:8px">'+inner+'</div>'
+    : inner;
+  return '<div class="post"><div class="head"><span class="who"><span class="av">'+(p.emoji||p.av||'🙂')+'</span>'+esc(p.who)+'</span></div><div class="meta">'+ago(p)+'</div>'+body+'</div>';
+}
+
+function renderFeed(){
+  var mine=posts.slice().sort(function(a,b){return b.ts-a.ts;});
+  document.getElementById('feedF').innerHTML=mine.map(postHTML).join('')+SEED.map(postHTML).join('');
+  if(session)paintMe();
+}
+
+function openSheet(mode){
+  document.getElementById('sheet').classList.remove('hidden');
+  document.getElementById('overlay').classList.remove('hidden');
+  document.getElementById('sheetTitle').textContent=T('Publica tu random','Post your random');
+  var w=document.getElementById('inWho');
+  w.value=session||'';w.disabled=!!session;w.placeholder=session?T('Publicando como '+session,'Posting as '+session):T('Tu nombre (se guarda en tu navegador)','Your name (saved in your browser)');
+  document.getElementById('inTxt').value='';
+  document.getElementById('inFile').value='';
+  document.getElementById('photoPreview').classList.add('hidden');
+  pendingPhoto=null;
+}
+function closeSheet(){
+  document.getElementById('sheet').classList.add('hidden');
+  document.getElementById('overlay').classList.add('hidden');
+}
+function pickFile(input){
+  var f=input.files&&input.files[0];if(!f)return;
+  if(f.size>1024*1024){alert(T(' Foto muy grande (máx 1 MB).','Photo too big (max 1 MB).'));input.value='';return;}
+  var r=new FileReader();
+  r.onload=function(){pendingPhoto=r.result;var pv=document.getElementById('photoPreview');pv.classList.remove('hidden');document.getElementById('phImg').src=pendingPhoto;};
+  r.readAsDataURL(f);
+}
+function submitPost(){
+  var who=document.getElementById('inWho').value.trim();
+  var txt=document.getElementById('inTxt').value.trim();
+  if(!who){alert(T('Escribe tu nombre para publicar 👋','Write your name to post 👋'));return;}
+  if(!txt&&!pendingPhoto){alert(T('Escribe algo o sube una foto 😅','Write something or add a photo 😅'));return;}
+  if(!session){session=who;saveMe();}
+  posts.push({id:'p'+Date.now(),by:session,who:who,emoji:'🙂',ts:Date.now(),txt:txt,photo:pendingPhoto,reports:0,laughs:0});
+  savePosts();pendingPhoto=null;closeSheet();renderFeed();
+  toast(T('¡Publicado! (guardado en este navegador)','Posted! (saved in this browser)'));
+}
+function react(id,kind){
+  var src=null,i;
+  for(i=0;i<posts.length;i++)if(posts[i].id===id)src=posts[i];
+  if(!src)for(i=0;i<SEED.length;i++)if(SEED[i].id===id)src=SEED[i];
+  if(!src)return;
+  src.laughs=(src.laughs||0)+1;savePosts();
+  renderFeed();
+}
+function reportPost(id){
+  var src=null,i;
+  for(i=0;i<posts.length;i++)if(posts[i].id===id)src=posts[i];
+  if(!src)for(i=0;i<SEED.length;i++)if(SEED[i].id===id)src=SEED[i];
+  if(!src)return;
+  src.reports=(src.reports||0)+1;
+  savePosts();
+  renderFeed();
+  toast(src.reports>=5?T('5+ denuncias — el post se esconde','5+ reports — the post hides'):T('Denuncia '+(src.reports)+'/5','Report '+src.reports+'/5'));
+}
+function delPost(id){
+  posts=posts.filter(function(x){return x.id!==id;});savePosts();renderFeed();toast(T('Borrado','Deleted'));
+}
+function peep(id){
+  var un=document.getElementById('un-'+id);if(un)un.classList.remove('hidden');
+  document.querySelectorAll('.gated').forEach&&document.querySelectorAll('.gated').forEach(function(g){if(g.getAttribute('onclick')&&g.getAttribute('onclick').indexOf(id)>=0)g.style.display='none';});
+}
+
+function paintMe(){
+  var c=document.getElementById('meChip');
+  if(session){c.textContent='👤 '+session;c.classList.remove('hidden');
+    document.getElementById('meRing').textContent=session.charAt(0).toUpperCase();
+    document.getElementById('meLabel').textContent=session;
+    document.getElementById('meSl').classList.remove('mine');
+  }
+}
+function toast(msg){
+  var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);
+  setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},2200);
+}
+
+function setTab(t){
+  document.getElementById('tabF').classList.toggle('on',t==='f');
+  document.getElementById('tabN').classList.toggle('on',t!=='f');
+  document.getElementById('feedF').classList.toggle('hidden',t!=='f');
+  document.getElementById('feedN').classList.toggle('hidden',t==='f');
+}
+function applyLang(){
+  document.documentElement.lang=ES?'es':'en';
+  document.getElementById('langBtn').textContent=ES?'EN':'ES';
+  var els=document.querySelectorAll('[data-es]');
+  for(var i=0;i<els.length;i++){var el=els[i];el.textContent=ES?el.getAttribute('data-es'):el.getAttribute('data-en');}
+  renderFeed();paintMe();
+}
+function toggleLang(){ES=!ES;applyLang();}
+
+loadPosts();loadMe();applyLang();
+</script>
+</body>
+</html>
