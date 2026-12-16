@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIRA — lo que pasa cerca de ti (demo)</title>
+<style>
+  :root{
+    --bg:#0b0b10; --card:#16161d; --card2:#1d1d26; --line:#2a2a35;
+    --txt:#f2f2f5; --dim:#9a9aa6; --yellow:#ffd60a; --orange:#ff7a18;
+    --tag:#3a2a12;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.45;padding-bottom:40px}
+  .wrap{max-width:470px;margin:0 auto;padding:14px 12px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+  .logo{display:flex;align-items:center;gap:7px;font-weight:800;letter-spacing:4px;font-size:21px}
+  .dot{width:12px;height:12px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+  .roundbtn{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer}
+  .strip{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .sl{flex:0 0 auto;text-align:center;font-size:10px;color:var(--dim);width:58px}
+  .sl .ring{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid var(--yellow);background:var(--card2);cursor:pointer}
+  .sl.mine .ring{border-style:dashed;border-color:var(--dim)}
+  .note{background:var(--tag);border:1px solid #5a3d13;color:#ffb35c;font-size:11px;border-radius:10px;padding:7px 10px;margin:8px 0 12px;line-height:1.55}
+  .note b{color:#ffd9ab}
+  .composer{display:flex;gap:8px;margin-bottom:12px}
+  .bigbtn{flex:1;background:var(--yellow);color:#111;font-weight:800;font-size:14px;border:none;border-radius:14px;padding:14px;cursor:pointer}
+  .bigbtn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:600}
+  .pillnav{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+  .pill{font-size:13px;font-weight:700;border-radius:18px;padding:7px 16px;cursor:pointer;background:var(--card);border:1px solid var(--line);color:var(--dim)}
+  .pill.on{background:var(--yellow);color:#111;border-color:var(--yellow)}
+  .pill.mini{font-size:11px;padding:5px 11px;margin-left:auto}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:11px}
+  .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .who{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+  .av{width:26px;height:26px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px}
+  .demo-tag{font-size:9px;font-weight:700;color:#e8c894;background:var(--tag);border:1px solid #5a3d13;border-radius:4px;padding:2px 6px;letter-spacing:.5px}
+  .meta{font-size:11px;color:var(--dim);margin-bottom:7px}
+  .txt{font-size:14px;line-height:1.5}
+  .ph{border-radius:12px;background:linear-gradient(135deg,#241a3d,#0f3a3a 60%,#3d1a2e);height:150px;display:flex;align-items:center;justify-content:center;font-size:44px;margin:6px 0}
+  .ph small{font-size:10px;color:var(--dim);align-self:flex-end;margin:0 8px 6px 0;font-weight:700;letter-spacing:.5px}
+  .actions{display:flex;gap:16px;margin-top:9px;font-size:12px;color:var(--dim)}
+  .report{cursor:pointer;color:#b06a5a}
+  .gated{background:var(--card2);border:1px dashed #6a4a2a;border-radius:12px;padding:16px 12px;text-align:center;color:var(--dim);font-size:12px;cursor:pointer;line-height:1.6}
+  .gated b{color:var(--yellow);display:block;font-size:14px;margin-bottom:3px}
+  .hidden{display:none}
+  .footer{margin-top:22px;font-size:11px;color:var(--dim);line-height:1.8;border-top:1px solid var(--line);padding-top:12px}
+  .footer b{color:var(--txt)}
+  .bizcard{background:var(--card);border:1px solid #5a3d13;border-radius:14px;padding:12px;margin-bottom:10px}
+  .bizcard .who{color:#ffb35c}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span class="dot"></span>MIRA</div>
+    <button class="roundbtn" id="langBtn" onclick="toggleLang()">EN</button>
+  </header>
+  <div style="font-size:12px;color:var(--dim)" data-es="lo que pasa cerca de ti · posts random que desaparecen" data-en="what's happening near you · random posts that vanish">lo que pasa cerca de ti · posts random que desaparecen</div>
+
+  <div class="strip" id="strip">
+    <div class="sl mine"><div class="ring">📷</div><span data-es="tu foto" data-en="your snap">tu foto</span></div>
+    <div class="sl"><div class="ring">🌮</div><span>Chuy</span></div>
+    <div class="sl"><div class="ring">😤</div><span>Mari</span></div>
+    <div class="sl"><div class="ring">🕺</div><span>El compa</span></div>
+    <div class="sl"><div class="ring">💀</div><span>Tío Beto</span></div>
+  </div>
+
+  <div class="note">
+    <b data-es="DEMO" data-en="DEMO">DEMO</b> — <span data-es="página de muestra, todos los posts son de ejemplo. La versión real de MIRA vive en casa: http://192.168.107.11:4220 (la IP puede cambiar)" data-en="sample page, every post is an example. The real MIRA lives at home: http://192.168.107.11:4220 (the IP may change)">página de muestra, todos los posts son de ejemplo. La versión real de MIRA vive en casa: http://192.168.107.11:4220 (la IP puede cambiar)</span>
+  </div>
+
+  <div class="composer">
+    <button class="bigbtn ghost" data-es="📝 Texto" data-en="📝 Text">📝 Texto</button>
+    <button class="bigbtn" data-es="📸 Sube tu random" data-en="📸 Post your random">📸 Sube tu random</button>
+  </div>
+
+  <div class="pillnav">
+    <span class="pill on" id="tabF" onclick="setTab('f')" data-es="Divertido" data-en="Fun">Divertido</span>
+    <span class="pill mini" id="tabN" onclick="setTab('n')" data-es="🛍 Negocios" data-en="🛍 Businesses">🛍 Negocios</span>
+  </div>
+
+  <div id="feedF">
+    <div class="post">
+      <div class="head"><span class="who"><span class="av">💀</span>El Tío Beto</span><span class="demo-tag">DEMO</span></div>
+      <div class="meta" data-es="hace 12 min · desaparece en 24h" data-en="12 min ago · vanishes in 24h">hace 12 min · desaparece en 24h</div>
+      <div class="txt" data-es="mi vecino anda practicando karaoke a las 3 de la mañana y ya me sé toda la rota de Los Tigres del Norte 😭" data-en="my neighbor does karaoke at 3am and now I know every Los Tigres del Norte song by heart 😭">mi vecino anda practicando karaoke a las 3 de la mañana y ya me sé toda la rota de Los Tigres del Norte 😭</div>
+      <div class="ph">🎤<small class="demo-tag" data-es="FOTO DEMO" data-en="DEMO PHOTO">FOTO DEMO</small></div>
+      <div class="actions"><span>😂 214</span><span>💬 18</span><span class="report" onclick="report(this)">🚩 <span data-es="Denunciar" data-en="Report">Denunciar</span></span></div>
+    </div>
+
+    <div class="post">
+      <div class="head"><span class="who"><span class="av">😤</span>Mari</span><span class="demo-tag">DEMO</span></div>
+      <div class="meta" data-es="hace 40 min" data-en="40 min ago">hace 40 min</div>
+      <div class="txt" data-es="le puse 2 a mi sobrino de que no se subía al show del refrigerador y me subí yo para probar que sí se podía… me caí 😐" data-en="bet my nephew 2 bucks he couldn't climb into the fridge shelf… so I tried it myself. I fell 😐">le puse 2 a mi sobrino de que no se subía al show del refrigerador y me subí yo para probar que sí se podía… me caí 😐</div>
+      <div class="ph">🧊<small class="demo-tag" data-es="FOTO DEMO" data-en="DEMO PHOTO">FOTO DEMO</small></div>
+      <div class="actions"><span>😂 97</span><span>💬 11</span><span class="report" onclick="report(this)">🚩 <span data-es="Denunciar" data-en="Report">Denunciar</span></span></div>
+    </div>
+
+    <div class="post">
+      <div class="head"><span class="who"><span class="av">🐕</span>Chuy</span><span class="demo-tag">DEMO</span></div>
+      <div class="meta" data-es="hace 1 h" data-en="1 h ago">hace 1 h</div>
+      <div class="txt" data-es="mi perro se asustó con el tono del teléfono y ahora le tenemos miedo los dos al mismo aparato" data-en="my dog got scared by the phone ringtone and now we're BOTH scared of the same device">mi perro se asustó con el tono del teléfono y ahora le tenemos miedo los dos al mismo aparato</div>
+      <div class="actions"><span>😂 156</span><span>💬 9</span><span class="report" onclick="report(this)">🚩 <span data-es="Denunciar" data-en="Report">Denunciar</span></span></div>
+    </div>
+
+    <div class="post">
+      <div class="gated" onclick="peep(this)">
+        <b data-es="👀 Este post fue denunciado" data-en="👀 This post was reported">👀 Este post fue denunciado</b>
+        <span data-es="Toca para ver — en la app real pasa después de 5 denuncias." data-en="Tap to view — in the real app this happens after 5 reports.">Toca para ver — en la app real pasa después de 5 denuncias.</span>
+      </div>
+      <div id="peepPost" class="post hidden" style="margin-top:8px">
+        <div class="head"><span class="who"><span class="av">🫥</span><span data-es="Vecino anónimo" data-en="Anonymous">Vecino anónimo</span></span><span class="demo-tag" data-es="DEMO · REPORTADO" data-en="DEMO · REPORTED">DEMO · REPORTADO</span></div>
+        <div class="meta" data-es="ejemplo, destapado" data-en="example, un-gated">ejemplo, destapado</div>
+        <div class="txt" data-es="Así se ve un post debajo del filtro por denuncias — tap y se destapa." data-en="This is what a reported post looks like un-gated — tap and it opens.">Así se ve un post debajo del filtro por denuncias — tap y se destapa.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="feedN" class="hidden">
+    <div class="note">
+      <b data-es="Negocios" data-en="Businesses">Negocios</b> — <span data-es="los negocios locales publican ofertas y eventos aquí. Este es un ejemplo." data-en="local businesses post deals and events here. Example post.">los negocios locales publican ofertas y eventos aquí. Este es un ejemplo.</span>
+    </div>
+    <div class="bizcard">
+      <div class="head"><span class="who">Taquería La Campana</span><span class="demo-tag" data-es="DEMO · OFERTA" data-en="DEMO · DEAL">DEMO · OFERTA</span></div>
+      <div class="meta" data-es="post de negocio · ejemplo" data-en="business post · example">post de negocio · ejemplo</div>
+      <div class="txt" data-es="🔥 Martes de tacos: 3 de asada + horchata $6.99, hoy 4–9pm." data-en="🔥 Taco Tuesday: 3 asada + horchata $6.99, today 4–9pm.">🔥 Martes de tacos: 3 de asada + horchata $6.99, hoy 4–9pm.</div>
+      <div class="actions"><span>👁 128</span><span>💬 12</span></div>
+    </div>
+    <div class="bizcard">
+      <div class="head"><span class="who">Carnicería El Buen Corte</span><span class="demo-tag" data-es="DEMO · OFERTA" data-en="DEMO · DEAL">DEMO · OFERTA</span></div>
+      <div class="meta">post de negocio · ejemplo</div>
+      <div class="txt" data-es="🥩 Barbacoa de res $5.99 la libra, lista pa' guisar." data-en="🥩 Beef barbacoa $5.99/lb, ready to cook.">🥩 Barbacoa de res $5.99 la libra, lista pa' guisar.</div>
+      <div class="actions"><span>👁 54</span><span>💬 2</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <b data-es="MIRA — versión demo" data-en="MIRA — demo version">MIRA — versión demo</b><br>
+    <span data-es="La versión real — con cuentas, posts de verdad, fotos y el filtro por denuncias — corre en casa en el servidor local: http://192.168.107.11:4220 (la IP de casa puede cambiar)." data-en="The real version — accounts, real posts, photos and the report gate — runs at home on the local server: http://192.168.107.11:4220 (the home IP may change).">La versión real — con cuentas, posts de verdad, fotos y el filtro por denuncias — corre en casa en el servidor local: http://192.168.107.11:4220 (la IP de casa puede cambiar).</span>
+  </div>
+</div>
+
+<script>
+var ES=true;
+function applyLang(){
+  document.documentElement.lang=ES?'es':'en';
+  document.getElementById('langBtn').textContent=ES?'EN':'ES';
+  var els=document.querySelectorAll('[data-es]');
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    el.textContent=ES?el.getAttribute('data-es'):el.getAttribute('data-en');
+  }
+}
+function toggleLang(){ES=!ES;applyLang();}
+function setTab(t){
+  document.getElementById('tabF').classList.toggle('on',t==='f');
+  document.getElementById('tabN').classList.toggle('on',t!=='f');
+  document.getElementById('feedF').classList.toggle('hidden',t!=='f');
+  document.getElementById('feedN').classList.toggle('hidden',t==='f');
+}
+function report(el){
+  el.style.color='#7a7a85';
+  el.lastChild.textContent=ES?' Denunciado':' Reported';
+  el.onclick=null;
+}
+function peep(gate){
+  document.getElementById('peepPost').classList.remove('hidden');
+  gate.style.display='none';
+}
+</script>
+</body>
+</html>
