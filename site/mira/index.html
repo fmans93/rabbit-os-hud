@@ -1,3 +1,4 @@
+<!-- MIRA demo v3 · interactive · 2026-12-16 -->
 <!doctype html>
 <html lang="es">
 <head>
@@ -34,12 +35,11 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .demo-tag{font-size:9px;font-weight:700;color:#e8c894;background:var(--tag);border:1px solid #5a3d13;border-radius:4px;padding:2px 6px;letter-spacing:.5px;flex:none}
 .meta{font-size:11px;color:var(--dim);margin-bottom:7px}
 .txt{font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.ph{border-radius:12px;overflow:hidden;margin:6px 0;display:flex;align-items:center;justify-content:center;min-height:120px;background:var(--card2)}
+.ph{border-radius:12px;overflow:hidden;margin:6px 0;display:flex;align-items:center;justify-content:center;background:var(--card2)}
 .ph img{max-width:100%;display:block}
 .ph .phph{font-size:40px;padding:34px}
-.emojirow{display:flex;gap:14px;font-size:13px;margin-top:8px;color:var(--dim)}
+.emojirow{display:flex;gap:14px;font-size:14px;margin-top:8px;color:var(--dim)}
 .emojirow span{cursor:pointer;user-select:none}
-.reactions{font-size:12px;color:var(--dim);margin-top:7px}
 .actions{display:flex;gap:16px;margin-top:8px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
 .report{cursor:pointer;color:#b06a5a}
 .gated{background:var(--card2);border:1px dashed #6a4a2a;border-radius:12px;padding:16px 12px;text-align:center;color:var(--dim);font-size:12px;cursor:pointer;line-height:1.6}
@@ -55,7 +55,6 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .sheet input,textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font-size:14px;margin-bottom:9px;font-family:inherit;outline:none}
 .sheet textarea{min-height:70px;resize:vertical}
 .sheet .row{display:flex;gap:8px}
-.sheet .row .bigbtn{flex:1}
 .sheet .small{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:15}
 .me-chip{font-size:11px;color:var(--yellow);font-weight:700}
@@ -73,7 +72,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
   </header>
   <div style="font-size:12px;color:var(--dim)" data-es="lo que pasa cerca de ti · posts random que desaparecen" data-en="what's happening near you · random posts that vanish">lo que pasa cerca de ti · posts random que desaparecen</div>
 
-  <div class="strip" id="strip">
+  <div class="strip">
     <div class="sl mine" id="meSl"><div class="ring" id="meRing">📷</div><span id="meLabel" data-es="tu foto" data-en="your snap">tu foto</span></div>
     <div class="sl"><div class="ring">🌮</div><span>Chuy</span></div>
     <div class="sl"><div class="ring">😤</div><span>Mari</span></div>
@@ -86,7 +85,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
   </div>
 
   <div class="composer">
-    <div class="bigbtn ghost" style="display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="openSheet('txt')" data-es="📝 Escribe algo" data-en="📝 Write something">📝 Escribe algo</div>
+    <div class="bigbtn ghost" style="display:flex;align-items:center;justify-content:center" onclick="openSheet('txt')" data-es="📝 Escribe algo" data-en="📝 Write something">📝 Escribe algo</div>
     <button class="bigbtn" onclick="openSheet('photo')" data-es="📸 Foto random" data-en="📸 Random photo">📸 Foto random</button>
   </div>
 
@@ -98,7 +97,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
   <div id="feedF"></div>
 
   <div id="feedN" class="hidden">
-    <div class="note"><b data-es="Negocios" data-en="Businesses">Negocios</b> — <span data-es="los negocios locales publican ofertas y eventos aquí. (En la demo, un ejemplo.)" data-en="local businesses post deals and events here. (Demo example only.)">los negocios locales publican ofertas y eventos aquí. (En la demo, un ejemplo.)</span></div>
+    <div class="note"><b data-es="Negocios" data-en="Businesses">Negocios</b> — <span data-es="los negocios locales publican ofertas y eventos aquí. (Ejemplos de la demo.)" data-en="local businesses post deals and events here. (Demo examples.)">los negocios locales publican ofertas y eventos aquí. (Ejemplos de la demo.)</span></div>
     <div class="bizcard">
       <div class="head"><span class="who">Taquería La Campana</span><span class="demo-tag" data-es="DEMO · OFERTA" data-en="DEMO · DEAL">DEMO · OFERTA</span></div>
       <div class="meta" data-es="post de negocio · ejemplo" data-en="business post · example">post de negocio · ejemplo</div>
@@ -112,8 +111,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
   </div>
 
   <div class="footer">
-    <b data-es="MIRA — versión demo" data-en="MIRA — demo version">MIRA — versión demo</b><br>
-    <span data-es="Funciona aquí mismo: crea tu nombre, publica, reporta. Tus posts se quedan en TU navegador (localStorage), no en internet. La versión real — con cuentas de verdad y feed compartido — corre en casa en el servidor local: http://192.168.107.11:4220 (la IP de casa puede cambiar)." data-en="It works right here: create your name, post, report. Your posts stay in YOUR browser (localStorage), not on the internet. The real version — real accounts and a shared feed — runs at home on the local server: http://192.168.107.11:4220 (the home IP may change).">Funciona aquí mismo: crea tu nombre, publica, reporta. Tus posts se quedan en TU navegador (localStorage), no en internet. La versión real — con cuentas de verdad y feed compartido — corre en casa en el servidor local: http://192.168.107.11:4220 (la IP de casa puede cambiar).</span>
+    <b data-es="MIRA — versión demo (funcional)" data-en="MIRA — demo version (functional)">MIRA — versión demo (funcional)</b><br>
+    <span data-es="Funciona aquí mismo: pon tu nombre, publica texto o foto, reacciona, reporta. Tus posts se quedan en TU navegador (localStorage), no en internet. La versión real — con cuentas de verdad y feed compartido — corre en casa en el servidor local: http://192.168.107.11:4220 (la IP de casa puede cambiar)." data-en="It works right here: enter your name, post text or photo, react, report. Your posts stay in YOUR browser (localStorage), not on the internet. The real version — real accounts and a shared feed — runs at home on the local server: http://192.168.107.11:4220 (the home IP may change).">Funciona aquí mismo: pon tu nombre, publica texto o foto, reacciona, reporta. Tus posts se quedan en TU navegador (localStorage), no en internet. La versión real — con cuentas de verdad y feed compartido — corre en casa en el servidor local: http://192.168.107.11:4220 (la IP de casa puede cambiar).</span>
   </div>
 </div>
 
@@ -139,65 +138,58 @@ var MIRA_KEY='mira_demo_v1_posts';
 var ME='mira_demo_me';
 var posts=[];
 var session=null;
+var pendingPhoto=null;
 
 var SEED=[
- {id:'s1',who:'El Tío Beto',av:'💀',demo:true,min:12,txt:'mi vecino anda practicando karaoke a las 3 de la mañana y ya me sé toda la rota de Los Tigres del Norte 😭',ph:'🎤',laughs:214,comments:18,reports:0},
- {id:'s2',who:'Mari',av:'😤',demo:true,min:40,txt:'le apuesto 2 pesos a mi sobrino de que no se subía a la repisa del refrigerador… me subí yo a probar y me caí 😐',ph:'🧊',laughs:97,comments:11,reports:0},
- {id:'s3',who:'Chuy',av:'🐕',demo:true,min:65,txt:'mi perro se asustó con el tono del teléfono y ahora le tenemos miedo los dos al mismo aparato',ph:'',laughs:156,comments:9,reports:4}
+ {id:'s1',who:'El Tío Beto',av:'💀',demo:true,min:12,txt:'mi vecino anda practicando karaoke a las 3 de la mañana y ya me sé toda la rota de Los Tigres del Norte 😭',ph:'🎤',reports:0},
+ {id:'s2',who:'Mari',av:'😤',demo:true,min:40,txt:'le apuesto 2 pesos a mi sobrino de que no se subía a la repisa del refrigerador… me subí yo a probar y me caí 😐',ph:'🧊',reports:0},
+ {id:'s3',who:'Chuy',av:'🐕',demo:true,min:65,txt:'mi perro se asustó con el tono del teléfono y ahora le tenemos miedo los dos al mismo aparato',ph:'',reports:4}
 ];
 
-function loadPosts(){
-  try{var raw=localStorage.getItem(MIRA_KEY);if(raw)posts=JSON.parse(raw);}catch(e){posts=[];}
-}
+function loadPosts(){try{var raw=localStorage.getItem(MIRA_KEY);if(raw)posts=JSON.parse(raw)||[];}catch(e){posts=[];}}
 function savePosts(){try{localStorage.setItem(MIRA_KEY,JSON.stringify(posts));}catch(e){}}
 function loadMe(){try{session=localStorage.getItem(ME)||null;}catch(e){session=null;}}
 function saveMe(){try{session?localStorage.setItem(ME,session):localStorage.removeItem(ME);}catch(e){}}
 
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-
-function postHTML(p){
-  var gated=p.reports>=5;
-  var body=gated
-    ? '<div class="gated" onclick="peep(\''+p.id+'\')"><b>👀 '+T('Este post fue denunciado','This post was reported')+'</b><span>'+T('Toca para ver — así se ve un post con 5+ denuncias.','Tap to view — this is the 5+-reports gate.')+'</span></div><div class="post hidden" id="un-'+p.id+'" style="margin-top:8px" >'+inner(p)+'</div>'
-    : inner(p);
-  var demoTag=p.demo?'<span class="demo-tag">'+T('DEMO','DEMO')+'</span>':'';
-  return '<div class="post" data-id="'+p.id+'"><div class="head"><span class="who"><span class="av">'+(p.emoji||'🙂')+'</span>'+esc(p.demoName||p.who)+'</span>'+demoTag+'</div><div class="meta">'+ago(p)+'</div>'+body+'</div>';
-}
-function inner(p){
-  var ph=p.photo?'<div class="ph"><img src="'+p.photo+'" alt=""></div>':(p.ph?'<div class="ph"><span class="phph">'+p.ph+'</span></div>':'');
-  var own=(session&&p.by===session)?' style="cursor:pointer" title="'+T('mantén presionado o toca el 🗑 para borrar','tap the 🗑 to delete')+'"':'';
-  return '<div class="txt"'+own+'>'+esc(p.txt||'')+'</div>'+ph+reactions(p);
-}
-function reactions(p){
-  return '<div class="emojirow"><span onclick="react(\''+p.id+'\',\'😂\')">😂</span><span onclick="react(\''+p.id+'\',\'💀\')">💀</span><span onclick="react(\''+p.id+'\',\'🙌\')">🙌</span></div>'
-    +'<div class="reactions">'+(p.react&&Object.keys(p.react).length?Object.keys(p.react).map(function(k){return k+' '+(p.react[k]>99?'99+':p.react[k]);}).join(' · '):'')+'</div>'
-    +'<div class="actions"><span class="report" onclick="reportPost(\''+p.id+'\')">🚩 '+T('Denunciar','Report')+'</span>'+(session&&p.by===session?'<span class="report" onclick="delPost(\''+p.id+'\')">🗑 '+T('Borrar','Delete')+'</span>':'')+'</div>';
-}
-function ago(p){
-  if(p.ts){var m=Math.floor((Date.now()-p.ts)/60000);return (m<1?T('recién','just now'):m+' '+T('min','min'))+' · '+T('desaparece en 24h','vanishes in 24h');}
-  return (p.min||0)+' '+T('min · (ejemplo)','min · (sample)');
-}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function T(es,en){return ES?es:en;}
 
+function ago(p){
+  if(p.ts){var m=Math.floor((Date.now()-p.ts)/60000);return (m<1?T('recién','just now'):m+' '+T('min','min'))+' · '+T('desaparece en 24h','vanishes in 24h');}
+  return ((p.min||0)+' '+T('min · (ejemplo)','min · (sample)'));
+}
+
+function postHTML(p){
+  var gated=(p.reports||0)>=5;
+  var demoTag=p.demo?'<span class="demo-tag">DEMO</span>':'';
+  var inner='<div class="txt">'+esc(p.txt||'')+'</div>'
+    +(p.photo?'<div class="ph"><img src="'+p.photo+'" alt=""></div>':(p.ph?'<div class="ph"><span class="phph">'+p.ph+'</span></div>':''))
+    +'<div class="actions"><span onclick="react(\''+p.id+'\',\'😂\')">😂 '+(p.laughs||0)+'</span>'
+    +'<span onclick="reportPost(\''+p.id+'\')" class="report">🚩 '+T('Denunciar','Report')+'</span>'
+    +(session&&p.by===session?'<span class="report" onclick="delPost(\''+p.id+'\')">🗑 '+T('Borrar','Delete')+'</span>':'')
+    +'</div>';
+  var body=gated
+    ? '<div class="gated" onclick="peep(\''+p.id+'\')"><b>👀 '+T('Este post fue denunciado','This post was reported')+'</b><span>'+T('Toca para ver — con 5+ denuncias así se esconde.','Tap to view — at 5+ reports it hides like this.')+'</span></div><div class="hidden" id="un-'+p.id+'" style="margin-top:8px">'+inner+'</div>'
+    : inner;
+  return '<div class="post"><div class="head"><span class="who"><span class="av">'+(p.emoji||p.av||'🙂')+'</span>'+esc(p.who)+'</span>'+demoTag+'</div><div class="meta">'+ago(p)+'</div>'+body+'</div>';
+}
+
 function renderFeed(){
-  var box=document.getElementById('feedF');
-  var mine=posts.filter(function(p){return p.by;}).sort(function(a,b){return b.ts-a.ts;});
-  var html=mine.map(postHTML).join('');
-  html+=SEED.map(postHTML).join('');
-  box.innerHTML=html;
+  var mine=posts.slice().sort(function(a,b){return b.ts-a.ts;});
+  document.getElementById('feedF').innerHTML=mine.map(postHTML).join('')+SEED.map(postHTML).join('');
+  if(session)paintMe();
 }
 
 function openSheet(mode){
   document.getElementById('sheet').classList.remove('hidden');
   document.getElementById('overlay').classList.remove('hidden');
-  document.getElementById('sheetTitle').textContent=session?T('Publicando como '+session,'Posting as '+session):T('Post — dinos tu nombre','Post — give us your name');
-  document.getElementById('inWho').value=session||'';
-  document.getElementById('inWho').disabled=!!session;
+  document.getElementById('sheetTitle').textContent=T('Publica tu random','Post your random');
+  var w=document.getElementById('inWho');
+  w.value=session||'';w.disabled=!!session;w.placeholder=session?T('Publicando como '+session,'Posting as '+session):T('Tu nombre (se guarda en tu navegador)','Your name (saved in your browser)');
   document.getElementById('inTxt').value='';
   document.getElementById('inFile').value='';
   document.getElementById('photoPreview').classList.add('hidden');
-  window._pendingPhoto=null;
-  if(mode==='photo'&&!session){document.getElementById('inWho').focus();}
+  pendingPhoto=null;
 }
 function closeSheet(){
   document.getElementById('sheet').classList.add('hidden');
@@ -205,50 +197,58 @@ function closeSheet(){
 }
 function pickFile(input){
   var f=input.files&&input.files[0];if(!f)return;
-  if(f.size>1024*1024.5){alert(T('Foto muy grande — usa una de menos de 1 MB (captura de pantalla chiquita).','Photo too big — use one under 1 MB.'));input.value='';return;}
-  var r=new FileReader();r.onload=function(){window._pendingPhoto=r.result;var pv=document.getElementById('photoPreview');pv.classList.remove('hidden');document.getElementById('phImg').src=r.result;};r.readAsDataURL(f);
+  if(f.size>1024*1024){alert(T(' Foto muy grande (máx 1 MB).','Photo too big (max 1 MB).'));input.value='';return;}
+  var r=new FileReader();
+  r.onload=function(){pendingPhoto=r.result;var pv=document.getElementById('photoPreview');pv.classList.remove('hidden');document.getElementById('phImg').src=pendingPhoto;};
+  r.readAsDataURL(f);
 }
 function submitPost(){
   var who=document.getElementById('inWho').value.trim();
   var txt=document.getElementById('inTxt').value.trim();
-  var photo=window._pendingPhoto;
   if(!who){alert(T('Escribe tu nombre para publicar 👋','Write your name to post 👋'));return;}
-  if(!txt&&!photo){alert(T('Escribe algo o sube una foto 😅','Write something or add a photo 😅'));return;}
-  if(!session){session=who;saveMe();paintMe();}
-  posts.push({id:'p'+Date.now(),by:session,who:session,emoji:'🙂',ts:Date.now(),txt:txt,photo:photo,react:{},reports:0,demoName:who});
-  savePosts();closeSheet();renderFeed();
-  toast(T('¡Publicado! (guardado en tu teléfono)','Posted! (saved on your phone)'));
+  if(!txt&&!pendingPhoto){alert(T('Escribe algo o sube una foto 😅','Write something or add a photo 😅'));return;}
+  if(!session){session=who;saveMe();}
+  posts.push({id:'p'+Date.now(),by:session,who:who,emoji:'🙂',ts:Date.now(),txt:txt,photo:pendingPhoto,reports:0,laughs:0});
+  savePosts();pendingPhoto=null;closeSheet();renderFeed();
+  toast(T('¡Publicado! (guardado en este navegador)','Posted! (saved in this browser)'));
 }
-function react(id,k){
-  var p=posts.filter(function(x){return x.id===id;})[0];
-  var src=p||SEED.filter(function(x){return x.id===id;})[0];
-  if(src){src.react=src.react||{};src.react[k]=(src.react[k]||0)+1;demoOnly(src);renderFeed();}
+function react(id,kind){
+  var src=null,i;
+  for(i=0;i<posts.length;i++)if(posts[i].id===id)src=posts[i];
+  if(!src)for(i=0;i<SEED.length;i++)if(SEED[i].id===id)src=SEED[i];
+  if(!src)return;
+  if(src.demo){src.laughs=(src.laughs||0)+1;}else{src.laughs=(src.laughs||0)+1;savePosts();}
+  renderFeed();
 }
 function reportPost(id){
-  var p=posts.filter(function(x){return x.id===id;})[0];
-  var src=p||SEED.filter(function(x){return x.id===id;})[0];
-  if(src){src.reports=(src.reports||0)+1;demoOnly(src);renderFeed();toast(T('Denuncia registrada — con 5 el post se esconde','Report filed — at 5 the post hides'));}
+  var src=null,i;
+  for(i=0;i<posts.length;i++)if(posts[i].id===id)src=posts[i];
+  if(!src)for(i=0;i<SEED.length;i++)if(SEED[i].id===id)src=SEED[i];
+  if(!src)return;
+  src.reports=(src.reports||0)+1;
+  if(!src.demo)savePosts();
+  renderFeed();
+  toast(src.reports>=5?T('5+ denuncias — el post se esconde','5+ reports — the post hides'):T('Denuncia '+(src.reports)+'/5','Report '+src.reports+'/5'));
 }
 function delPost(id){
   posts=posts.filter(function(x){return x.id!==id;});savePosts();renderFeed();toast(T('Borrado','Deleted'));
 }
 function peep(id){
   var un=document.getElementById('un-'+id);if(un)un.classList.remove('hidden');
-  var g=document.querySelector('.post[data-id="'+id+'"] .gated');if(g)g.style.display='none';
+  document.querySelectorAll('.gated').forEach&&document.querySelectorAll('.gated').forEach(function(g){if(g.getAttribute('onclick')&&g.getAttribute('onclick').indexOf(id)>=0)g.style.display='none';});
 }
-function demoOnly(src){if(!src.demo&&src.id&&src.id[0]==='s'){/*seed*/}else{savePosts();}}
 
 function paintMe(){
   var c=document.getElementById('meChip');
   if(session){c.textContent='👤 '+session;c.classList.remove('hidden');
-    document.getElementById('meRing').textContent=session[0].toUpperCase();
+    document.getElementById('meRing').textContent=session.charAt(0).toUpperCase();
     document.getElementById('meLabel').textContent=session;
     document.getElementById('meSl').classList.remove('mine');
   }
 }
 function toast(msg){
   var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);
-  setTimeout(function(){t.remove();},2200);
+  setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},2200);
 }
 
 function setTab(t){
